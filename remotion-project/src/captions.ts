@@ -44,16 +44,12 @@ export const SECTIONS: Section[] = [
   {start: 22, end: 26, kicker: 'NUESTRO EQUIPO', phrases: [
     ['Cientos de personas', 'personas'],
     ['comprometidas con', 'comprometidas'],
-    ['hacer las cosas bien.', 'bien'],
+    ['hacer las cosas muy bien.', 'muy bien'],
   ]},
   {start: 26, end: 32, kicker: 'TECNOLOGÍA Y CALIDAD CERTIFICADA', phrases: [
     ['Cuatro plantas', 'Cuatro plantas'],
-    ['con los más altos estándares', 'altos estándares'],
-    ['en alimentación,', 'alimentación'],
-    ['certificadas bajo la norma', 'certificadas'],
-    ['FSSC 22000', 'FSSC 22000'],
-    ['para garantizar seguridad', 'seguridad'],
-    ['en cada lote.', 'lote'],
+    ['certificadas FSSC 22000', 'FSSC 22000'],
+    ['con los más altos estándares.', 'altos estándares'],
   ]},
   {start: 32, end: 36, kicker: 'AMPLIA VARIEDAD', phrases: [
     ['Un portfolio completo', 'portfolio'],
@@ -66,10 +62,8 @@ export const SECTIONS: Section[] = [
     ['a cada destino.', 'destino'],
   ]},
   {start: 40, end: 45, kicker: 'ALCANCE NACIONAL Y EXPORTACIÓN', phrases: [
-    ['Presentes en todo el país', 'todo el país'],
-    ['con marcas propias y blancas,', 'propias'],
-    ['y exportando', 'exportando'],
-    ['a los mercados', 'mercados'],
+    ['En todo el país', 'todo el país'],
+    ['y en los mercados', 'mercados'],
     ['más exigentes del mundo.', 'mundo'],
   ]},
   {start: 45, end: 49, kicker: 'ENERGÍA RENOVABLE', phrases: [
@@ -84,16 +78,20 @@ export const SECTIONS: Section[] = [
   ]},
 ];
 
+// El video se ralentizó de 56,97 s a 60 s: los tiempos del guion (referidos al
+// video original) se escalan para seguir sincronizados con las imágenes.
+export const TIME_SCALE = 60 / 56.966667;
+
 export type Caption = {start: number; end: number; text: string; highlight: string | null};
 
 // Reparte el tiempo de cada sección entre sus frases (proporcional al largo + base fija)
 export const CAPTIONS: Caption[] = SECTIONS.flatMap((s) => {
   const weights = s.phrases.map(([t]) => t.length + 10);
   const total = weights.reduce((a, b) => a + b, 0);
-  let t = s.start;
+  let t = s.start * TIME_SCALE;
   return s.phrases.map(([text, highlight], i) => {
     const start = t;
-    t += ((s.end - s.start) * weights[i]) / total;
+    t += ((s.end - s.start) * TIME_SCALE * weights[i]) / total;
     return {start, end: t, text, highlight};
   });
 });
