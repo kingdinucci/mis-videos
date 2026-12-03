@@ -13,7 +13,6 @@ const CHARS_PER_SECOND = 32; // máquina de escribir rápida
 const FADE_OUT_FRAMES = 6;
 const CURSOR_BLINK_FRAMES = 16;
 
-const clean = (w: string) => w.replace(/[.,;:!?¡¿]/g, '');
 
 type Props = {
   text: string;
@@ -48,8 +47,14 @@ export const TypewriterCaption: React.FC<Props> = ({text, highlight, durationInF
   // 5% del ancho (96px en 1920); se reduce sólo si la frase no cabe en una línea
   const fullFit = (width * 0.88) / (text.length * 0.6 + 1);
   const fontSize = Math.round(Math.min(width * 0.05, fullFit));
-  const words = text.split(' ');
-  let consumed = 0;
+  // Segmentos: [antes, palabra clave, después]; la clave va en la caja roja
+  const keyText = highlight ?? text.replace(/[.,;:!?]+$/, '');
+  const keyStart = Math.max(0, text.indexOf(keyText));
+  const segments = [
+    {str: text.slice(0, keyStart), from: 0, key: false},
+    {str: keyText, from: keyStart, key: true},
+    {str: text.slice(keyStart + keyText.length), from: keyStart + keyText.length, key: false},
+  ];
 
   return (
     <div
@@ -82,41 +87,25 @@ export const TypewriterCaption: React.FC<Props> = ({text, highlight, durationInF
           justifyContent: 'center',
         }}
       >
-        {words.map((word, i) => {
-          const start = consumed;
-          consumed += word.length + 1; // +1 espacio
-          const shown = word.slice(0, Math.max(0, visibleChars - start));
+        {segments.map((seg, i) => {
+          const shown = seg.str.slice(0, Math.max(0, visibleChars - seg.from));
           if (shown.length === 0) return null;
-          const isKey = highlight === null || clean(word) === highlight;
-          const space = i < words.length - 1 && visibleChars > start + word.length ? ' ' : '';
-          if (!isKey) {
-            return (
-              <span key={i}>
-                {shown}
-                {space}
-              </span>
-            );
-          }
-          // Separa la puntuación final para dejarla fuera de la caja
-          const core = shown.replace(/[.,;:!?]+$/, '');
-          const trailing = shown.slice(core.length);
+          if (!seg.key) return <span key={i}>{shown}</span>;
           return (
-            <span key={i}>
-              <span
-                style={{
-                  backgroundColor: COLOR_HIGHLIGHT,
-                  color: COLOR_TEXT,
-                  borderRadius: '12px',
-                  padding: '2px 14px',
-                  textShadow: 'none',
-                  boxShadow: '0 4px 16px rgba(0,0,0,0.45)',
-                  display: 'inline-block',
-                }}
-              >
-                {core}
-              </span>
-              {trailing}
-              {space}
+            <span
+              key={i}
+              style={{
+                backgroundColor: COLOR_HIGHLIGHT,
+                color: COLOR_TEXT,
+                borderRadius: '12px',
+                padding: '2px 14px',
+                margin: '0 4px',
+                textShadow: 'none',
+                boxShadow: '0 4px 16px rgba(0,0,0,0.45)',
+                display: 'inline-block',
+              }}
+            >
+              {shown}
             </span>
           );
         })}

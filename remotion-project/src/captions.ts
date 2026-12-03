@@ -1,44 +1,99 @@
-// Frases cortas (2–4 palabras) con su palabra clave resaltada.
-// start/end en segundos. `highlight` debe coincidir con una palabra de `text`
-// (sin signos de puntuación). Si es null, se resalta la frase completa.
-export type Caption = {
-  start: number;
+// Guion por secciones. Cada sección tiene un rótulo opcional (kicker) y frases
+// cortas con su palabra clave (`highlight`, texto exacto dentro de la frase;
+// null = resaltar la frase completa). Los tiempos de cada frase se reparten
+// automáticamente dentro de la sección según su largo.
+export type Phrase = [text: string, highlight: string | null];
+
+export type Section = {
+  start: number; // segundos
   end: number;
-  text: string;
-  highlight: string | null;
+  kicker: string | null;
+  phrases: Phrase[];
 };
 
-export const CAPTIONS: Caption[] = [
-  // 0:00 – 0:05 | LA CUMBRE
-  {start: 0.0, end: 1.6, text: 'LA CUMBRE', highlight: null},
-  {start: 1.6, end: 3.3, text: 'Más de 40 años', highlight: '40'},
-  {start: 3.3, end: 5.0, text: 'creando ricos momentos.', highlight: 'momentos'},
-  // 0:05 – 0:10 | EMPRESA B
-  {start: 5.0, end: 6.5, text: 'EMPRESA B', highlight: null},
-  {start: 6.5, end: 8.2, text: 'Eligiendo una forma', highlight: 'Eligiendo'},
-  {start: 8.2, end: 10.0, text: 'diferente de hacer negocios', highlight: 'diferente'},
-  // 0:10 – 0:15 | IMPACTO POSITIVO
-  {start: 10.0, end: 11.4, text: 'IMPACTO POSITIVO', highlight: 'POSITIVO'},
-  {start: 11.4, end: 12.6, text: 'Con propósito, innovación', highlight: 'propósito'},
-  {start: 12.6, end: 13.7, text: 'y excelencia', highlight: 'excelencia'},
-  {start: 13.7, end: 15.0, text: 'en cada producto.', highlight: 'producto'},
-  // 0:15 – 0:20 | DISTRIBUCIÓN NACIONAL
-  {start: 15.0, end: 16.4, text: 'DISTRIBUCIÓN NACIONAL', highlight: 'NACIONAL'},
-  {start: 16.4, end: 17.3, text: 'Presentes en todo', highlight: 'todo'},
-  {start: 17.3, end: 18.1, text: 'el país,', highlight: 'país'},
-  {start: 18.1, end: 19.1, text: 'con marcas propias', highlight: 'propias'},
-  {start: 19.1, end: 20.0, text: 'y marcas blancas.', highlight: 'blancas'},
-  // 0:20 – 0:25 | EXPORTACIÓN
-  {start: 20.0, end: 21.4, text: 'EXPORTACIÓN', highlight: null},
-  {start: 21.4, end: 22.6, text: 'Llevando nuestra calidad', highlight: 'calidad'},
-  {start: 22.6, end: 23.7, text: 'a los mercados', highlight: 'mercados'},
-  {start: 23.7, end: 25.0, text: 'más exigentes del mundo.', highlight: 'mundo'},
-  // 0:25 – 0:30 | ENERGÍA RENOVABLE
-  {start: 25.0, end: 26.4, text: 'ENERGÍA RENOVABLE', highlight: 'RENOVABLE'},
-  {start: 26.4, end: 28.2, text: 'Produciendo de manera responsable', highlight: 'responsable'},
-  {start: 28.2, end: 30.0, text: 'hacia un futuro sostenible.', highlight: 'sostenible'},
-  // 0:30 – 0:38 | CIERRE B2B Y LLAMADO A LA ACCIÓN
-  {start: 30.0, end: 32.6, text: 'Elegimos calidad,', highlight: 'calidad'},
-  {start: 32.6, end: 35.2, text: 'compromiso', highlight: null},
-  {start: 35.2, end: 38.0, text: 'y trayectoria.', highlight: 'trayectoria'},
+export const SECTIONS: Section[] = [
+  {start: 0, end: 3, kicker: null, phrases: [
+    ['Más de 40 años', '40'],
+    ['creando ricos momentos.', 'momentos'],
+  ]},
+  {start: 3, end: 7, kicker: 'EMPRESA B CERTIFICADA', phrases: [
+    ['Generamos impacto positivo', 'impacto positivo'],
+    ['con cada uno', 'cada uno'],
+    ['de nuestros productos.', 'productos'],
+  ]},
+  {start: 7, end: 13, kicker: 'NUESTRO COMPROMISO', phrases: [
+    ['Producción responsable,', 'responsable'],
+    ['alimentación saludable', 'saludable'],
+    ['y bienestar', 'bienestar'],
+    ['para mejorar', 'mejorar'],
+    ['la calidad de vida.', 'calidad de vida'],
+  ]},
+  {start: 13, end: 18, kicker: 'ORIGEN ARGENTINO', phrases: [
+    ['Industria nacional', 'nacional'],
+    ['que crece desde Santa Fe', 'Santa Fe'],
+    ['al mundo,', 'mundo'],
+    ['con propósito,', 'propósito'],
+    ['innovación y excelencia.', 'excelencia'],
+  ]},
+  {start: 18, end: 22, kicker: 'TRADICIÓN Y EVOLUCIÓN', phrases: [
+    ['El saber hacer', 'saber hacer'],
+    ['de siempre,', 'siempre'],
+    ['impulsado por', 'impulsado'],
+    ['la mejora continua.', 'mejora continua'],
+  ]},
+  {start: 22, end: 26, kicker: 'NUESTRO EQUIPO', phrases: [
+    ['Cientos de personas', 'personas'],
+    ['comprometidas con', 'comprometidas'],
+    ['hacer las cosas bien.', 'bien'],
+  ]},
+  {start: 26, end: 32, kicker: 'TECNOLOGÍA Y CALIDAD CERTIFICADA', phrases: [
+    ['Cuatro plantas', 'Cuatro plantas'],
+    ['con los más altos estándares', 'altos estándares'],
+    ['en alimentación,', 'alimentación'],
+    ['certificadas bajo la norma', 'certificadas'],
+    ['FSSC 22000', 'FSSC 22000'],
+    ['para garantizar seguridad', 'seguridad'],
+    ['en cada lote.', 'lote'],
+  ]},
+  {start: 32, end: 36, kicker: 'AMPLIA VARIEDAD', phrases: [
+    ['Un portfolio completo', 'portfolio'],
+    ['de panificados y dulces', 'panificados'],
+    ['para cada ocasión.', 'ocasión'],
+  ]},
+  {start: 36, end: 40, kicker: 'LOGÍSTICA PROPIA', phrases: [
+    ['Eficiencia y puntualidad', 'puntualidad'],
+    ['para llegar frescos', 'frescos'],
+    ['a cada destino.', 'destino'],
+  ]},
+  {start: 40, end: 45, kicker: 'ALCANCE NACIONAL Y EXPORTACIÓN', phrases: [
+    ['Presentes en todo el país', 'todo el país'],
+    ['con marcas propias y blancas,', 'propias'],
+    ['y exportando', 'exportando'],
+    ['a los mercados', 'mercados'],
+    ['más exigentes del mundo.', 'mundo'],
+  ]},
+  {start: 45, end: 49, kicker: 'ENERGÍA RENOVABLE', phrases: [
+    ['Produciendo de manera responsable', 'responsable'],
+    ['hacia un futuro', 'futuro'],
+    ['más sostenible.', 'sostenible'],
+  ]},
+  {start: 49, end: 55, kicker: null, phrases: [
+    ['Elegimos calidad,', 'calidad'],
+    ['compromiso', null],
+    ['y trayectoria.', 'trayectoria'],
+  ]},
 ];
+
+export type Caption = {start: number; end: number; text: string; highlight: string | null};
+
+// Reparte el tiempo de cada sección entre sus frases (proporcional al largo + base fija)
+export const CAPTIONS: Caption[] = SECTIONS.flatMap((s) => {
+  const weights = s.phrases.map(([t]) => t.length + 10);
+  const total = weights.reduce((a, b) => a + b, 0);
+  let t = s.start;
+  return s.phrases.map(([text, highlight], i) => {
+    const start = t;
+    t += ((s.end - s.start) * weights[i]) / total;
+    return {start, end: t, text, highlight};
+  });
+});
