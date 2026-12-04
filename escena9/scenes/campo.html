@@ -14,6 +14,22 @@
     #campo-productor { left: 760px; top: 975px; }
     #campo-pique { position: absolute; left: 70px; top: 960px; width: 394px; height: 600px; }
     #campo-pique img { width: 100%; height: 100%; display: block; }
+    /* paper phone held in Pique's left hand */
+    #campo-phone { position: absolute; left: -30px; top: 318px; width: 76px; height: 128px; opacity: 0; transform-origin: 50% 85%; }
+    #campo-phone .body { position: absolute; inset: 0; background: #041E18; border-radius: 11px;
+      clip-path: polygon(3% 1%, 40% 0%, 97% 2%, 100% 30%, 98% 70%, 99% 98%, 60% 100%, 2% 99%, 0% 65%, 1% 30%); }
+    #campo-phone .screen { position: absolute; left: 7px; top: 12px; right: 7px; bottom: 20px; background: #22BC9F; border-radius: 4px;
+      clip-path: polygon(0% 2%, 50% 0%, 100% 1%, 99% 60%, 100% 99%, 45% 100%, 1% 98%, 0% 50%); }
+    #campo-phone .screen i { position: absolute; left: 7px; height: 5px; border-radius: 3px; background: #E9FBF5; opacity: .85; }
+    #campo-phone .glow { position: absolute; inset: 0; background: #FFFFFF; opacity: 0; }
+    #campo-phone .btn { position: absolute; left: 50%; bottom: 6px; width: 10px; height: 10px; margin-left: -5px; border-radius: 50%; background: #0E3A2F; }
+    #campo-phone .tex { position: absolute; inset: 0; border-radius: 11px; background: url(assets/fiber.jpg) center / 220px; mix-blend-mode: soft-light; opacity: .9; }
+    #campo-thumb { position: absolute; left: -40px; top: 404px; width: 30px; height: 22px; background: #8A4F2C; border-radius: 50% 60% 55% 45%; opacity: 0; }
+    /* kraft eyelid over Pique's right-hand eye (viewer side) */
+    #campo-lid { position: absolute; left: 206px; top: 243px; width: 68px; height: 53px; transform-origin: 50% 0%; transform: scaleY(0);
+      clip-path: ellipse(50% 50% at 50% 50%); background: #DC975C; }
+    #campo-lid .tex { position: absolute; inset: 0; background: url(assets/fiber.jpg) 30% 40% / 260px; mix-blend-mode: soft-light; opacity: .9; }
+    #campo-lid svg { position: absolute; inset: 0; width: 100%; height: 100%; overflow: visible; }
     #campo-text { position: absolute; left: 70px; top: 250px; width: 880px; height: 420px; }
     .campo-card { position: absolute; left: 0; top: 0; width: 880px; }
     .campo-card > svg { position: absolute; inset: 0; width: 100%; height: 100%; overflow: visible; }
@@ -40,7 +56,10 @@
         <div id="campo-asesor" class="campo-ch shadow-lg" data-hf-group="Asesor Experta"></div>
         <div id="campo-lab" class="campo-ch shadow-lg" data-hf-group="Laboratorista AgLab"></div>
         <div id="campo-productor" class="campo-ch shadow-lg" data-hf-group="Productor"></div>
-        <div id="campo-pique" class="shadow-lg"><img src="assets/pique2.png" crossorigin="anonymous" alt="Pique"></div>
+        <div id="campo-pique" class="shadow-lg"><img src="assets/pique2.png" crossorigin="anonymous" alt="Pique">
+          <div id="campo-lid" data-hf-group="Párpado"><div class="tex"></div><svg viewBox="0 0 68 53"><path d="M2,20 Q34,8 66,20" stroke="#B9773F" stroke-width="2" fill="none" opacity=".6"/><path d="M6,36 Q34,50 62,36" stroke="#3B2314" stroke-width="5" fill="none" stroke-linecap="round"/><path d="M10,38 l-5,6 M58,38 l5,6" stroke="#3B2314" stroke-width="3.5" stroke-linecap="round"/></svg></div>
+          <div id="campo-phone" data-hf-group="Celular"><div class="body"></div><div class="screen"><i style="top:12px;width:30px"></i><i style="top:24px;width:22px"></i><i style="top:36px;width:27px;opacity:.6"></i><i style="top:52px;width:18px;opacity:.6"></i><div class="glow"></div></div><div class="btn"></div><div class="tex"></div></div>
+          <div id="campo-thumb"></div></div>
       </div>
     </div>
     <div id="campo-text">
@@ -173,6 +192,21 @@
       tl.fromTo("#campo-l2", { opacity: 1, y: 0 }, { opacity: 0, y: -30, duration: 0.35, ease: "power2.in", immediateRender: false, id: "campo-l2-out" }, 4.75);
       tl.fromTo("#campo-l3", { opacity: 0, y: 40 }, { opacity: 1, y: 0, duration: 0.6, ease: E, id: "campo-l3-in" }, 5.15);
       tl.fromTo("#campo-l3", { opacity: 1, y: 0 }, { opacity: 0, y: -30, duration: 0.35, ease: "power2.in", immediateRender: false, id: "campo-l3-out" }, 8.7);
+
+      // ---------- Pique checks a paper phone and winks (4.8 - 8.0 s) ----------
+      tl.set("#campo-pique", { transformOrigin: "50% 100%" }, 0);
+      tl.fromTo("#campo-phone", { opacity: 0, y: 70, rotation: 4 }, { opacity: 1, y: 0, rotation: -10, duration: 0.9, ease: E, id: "campo-cel-in" }, 4.8);
+      tl.fromTo("#campo-thumb", { opacity: 0, y: 70 }, { opacity: 1, y: 0, duration: 0.9, ease: E, id: "campo-pulgar-in" }, 4.8);
+      tl.fromTo("#campo-pique", { rotation: 0 }, { rotation: -2.5, duration: 1.0, ease: S, id: "campo-pique-mira" }, 4.8);
+      // looks at it for 1 s: screen breathes softly
+      tl.fromTo("#campo-phone .glow", { opacity: 0 }, { opacity: 0.22, duration: 0.5, ease: S, yoyo: true, repeat: 1, id: "campo-cel-brillo" }, 5.75);
+      // wink on the right eye: kraft lid comes down and lifts again
+      tl.fromTo("#campo-lid", { scaleY: 0 }, { scaleY: 1, duration: 0.16, ease: "power2.inOut", id: "campo-guino-cierra" }, 6.8);
+      tl.fromTo("#campo-lid", { scaleY: 1 }, { scaleY: 0, duration: 0.24, ease: "power2.inOut", immediateRender: false, id: "campo-guino-abre" }, 7.08);
+      // phone goes away, Pique back upright
+      tl.fromTo("#campo-phone", { opacity: 1, y: 0, rotation: -10 }, { opacity: 0, y: 70, rotation: 4, duration: 0.8, ease: "power2.in", immediateRender: false, id: "campo-cel-out" }, 7.45);
+      tl.fromTo("#campo-thumb", { opacity: 1, y: 0 }, { opacity: 0, y: 70, duration: 0.8, ease: "power2.in", immediateRender: false, id: "campo-pulgar-out" }, 7.45);
+      tl.fromTo("#campo-pique", { rotation: -2.5 }, { rotation: 0, duration: 1.0, ease: S, immediateRender: false, id: "campo-pique-vuelve" }, 7.4);
 
       // ---------- parallax drift of the three planes ----------
       const sky = q("#campo-skyl"), field = q("#campo-fieldl"), fg = q("#campo-fgl");
