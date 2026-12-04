@@ -1,0 +1,74 @@
+<template>
+  <style>
+    #cierre { position: absolute; inset: 0; overflow: hidden; background: #041E18; }
+    #cierre-bg { position: absolute; left: 0; top: 0; width: 1080px; height: 1920px; overflow: visible; }
+    #cierre-stage { position: absolute; left: 0; top: 0; width: 1080px; height: 1920px; }
+    #cierre-claim { position: absolute; left: 86px; top: 290px; width: 860px; display: flex; flex-direction: column; gap: 0px; }
+    .cierre-line { font-family: "Poppins", sans-serif; font-weight: 800; font-size: 156px; line-height: 1.06; color: #F3E9D2; letter-spacing: -0.03em; white-space: nowrap; opacity: 0; filter: drop-shadow(4px 7px 3px rgba(0, 0, 0, 0.5)); }
+    #cierre-card { position: absolute; left: 80px; top: 880px; width: 600px; opacity: 0; }
+    #cierre-card svg { position: absolute; inset: 0; width: 100%; height: 100%; overflow: visible; }
+    #cierre-card .txt { position: relative; padding: 40px 44px 46px; display: flex; flex-direction: column; gap: 2px; }
+    #cierre-card .ln { font-family: "Poppins", sans-serif; font-weight: 800; font-size: 72px; line-height: 1.1; color: #FFFFFF; letter-spacing: -0.01em; white-space: nowrap; }
+    #cierre-pique { position: absolute; left: 706px; top: 800px; width: 250px; height: 381px; opacity: 0; }
+    #cierre-pique img { width: 100%; height: 100%; display: block; }
+    .cierre-logo { position: absolute; top: 1250px; width: 420px; height: 240px; opacity: 0; }
+    .cierre-logo svg { position: absolute; inset: 0; width: 100%; height: 100%; overflow: visible; }
+    .cierre-logo img { position: absolute; display: block; object-fit: contain; }
+    #cierre-logo-experta { left: 80px; }
+    #cierre-logo-experta img { left: 50px; top: 18px; width: 320px; height: 204px; }
+    #cierre-logo-aglab { left: 530px; }
+    #cierre-logo-aglab img { left: 34px; top: 52px; width: 352px; height: 136px; }
+  </style>
+  <div id="cierre" data-composition-id="cierre" data-width="1080" data-height="1920">
+    <svg id="cierre-bg" viewBox="0 0 1080 1920" data-anima-procedural></svg>
+    <div id="cierre-stage" data-anima-procedural>
+      <div id="cierre-claim">
+        <div class="cierre-line" id="cierre-line-1" data-fit>EL SUELO</div>
+        <div class="cierre-line" id="cierre-line-2" data-fit>ES DE</div>
+        <div class="cierre-line" id="cierre-line-3" data-fit>TODOS.</div>
+      </div>
+      <div id="cierre-card" class="shadow-lg">
+        <svg viewBox="0 0 600 260" preserveAspectRatio="none"></svg>
+        <div class="txt"><div class="ln" data-fit>CUIDARLO TE</div><div class="ln" data-fit>HACE EXPERTO.</div></div>
+      </div>
+      <div id="cierre-pique" class="shadow-lg" data-hf-group="Pique"><img src="assets/pique2.png" crossorigin="anonymous" alt="Pique"></div>
+      <div id="cierre-logo-experta" class="cierre-logo shadow-lg" data-hf-group="Logo Experta"><svg viewBox="0 0 420 240" preserveAspectRatio="none"></svg><img src="assets/experta-patch.png" crossorigin="anonymous" alt="Experta"></div>
+      <div id="cierre-logo-aglab" class="cierre-logo shadow-lg" data-hf-group="Logo AgLab"><svg viewBox="0 0 420 240" preserveAspectRatio="none"></svg><img src="assets/aglab.png" crossorigin="anonymous" alt="AgLab"></div>
+    </div>
+    <div class="fiber"></div>
+  </div>
+  <script>
+    (() => {
+      const DUR = 5.4;
+      const P = window.paper;
+      const q = (s) => document.querySelector(s);
+      const tl = gsap.timeline({ paused: true });
+      q("#cierre-bg").innerHTML = `<path d="${P.rect(-20, -20, 1120, 1960, 91, 5, 30)}" fill="#041E18"/><path d="${P.rect(40, 200, 1000, 1400, 92, 4, 34)}" fill="#06261F" class="shadow-lg"/><path d="${P.rect(40, 200, 1000, 1400, 93, 3, 34)}" fill="none" stroke="#0E3A2F" stroke-width="5"/>`;
+      q("#cierre-card svg").innerHTML = `<path d="${P.rect(3, 3, 594, 254, 83, 3.5, 24)}" fill="#208471"/>`;
+      document.querySelectorAll("#cierre .cierre-logo svg").forEach((s, i) => { s.innerHTML = `<path d="${P.rect(3, 3, 414, 234, 120 + i, 3, 22)}" fill="#FFF8EA"/>`; });
+
+      const E = "power2.out";
+      // claim lines: fade + soft rise, one after the other
+      [1, 2, 3].forEach((n, i) => {
+        tl.fromTo(`#cierre-line-${n}`, { opacity: 0, y: 46 }, { opacity: 1, y: 0, duration: 0.9, ease: E, id: `cierre-claim-in-${n}` }, 0.6 + 0.28 * i);
+      });
+      // Pique arrives beside the claim and stays still
+      tl.fromTo("#cierre-pique", { opacity: 0, x: 50 }, { opacity: 1, x: 0, duration: 1.1, ease: E, id: "cierre-pique-in" }, 1.0);
+      // green card: calm descent, settles on the stamp sound (2.5)
+      tl.fromTo("#cierre-card", { opacity: 0, y: -40 }, { opacity: 1, y: 0, duration: 0.7, ease: "power3.out", id: "cierre-card-in" }, 1.8);
+      // paper logos
+      tl.fromTo("#cierre-logo-experta", { opacity: 0, y: 40 }, { opacity: 1, y: 0, duration: 0.8, ease: E, id: "cierre-logo-experta-in" }, 2.7);
+      tl.fromTo("#cierre-logo-aglab", { opacity: 0, y: 40 }, { opacity: 1, y: 0, duration: 0.8, ease: E, id: "cierre-logo-aglab-in" }, 3.0);
+
+      // the whole stage slides up gently while the scene fades in (parallax with the ground)
+      const stage = q("#cierre-stage"), bg = q("#cierre-bg");
+      motion.drive(tl, DUR, (t) => {
+        const p = motion.tween(t, 0, 1.4, 0, 1, "out");
+        stage.style.translate = `0px ${((1 - p) * 70).toFixed(2)}px`;
+        bg.style.translate = `0px ${((1 - p) * 30).toFixed(2)}px`;
+      });
+      tl.set({}, {}, DUR);
+      window.__timelines["cierre"] = tl;
+    })();
+  </script>
+</template>

@@ -1,0 +1,190 @@
+<template>
+  <style>
+    #campo { position: absolute; inset: 0; overflow: hidden; background: #6B4A2E; }
+    #campo-world { position: absolute; left: 0; top: 0; width: 1080px; height: 1920px; }
+    #campo-world > div { position: absolute; left: 0; top: 0; width: 1080px; height: 1920px; }
+    .campo-full { position: absolute; left: 0; top: 0; width: 1080px; height: 1920px; overflow: visible; }
+    #campo-sun { position: absolute; left: 690px; top: 0; width: 260px; height: 260px; }
+    .campo-zone { position: absolute; left: 0; top: 0; width: 1080px; height: 1920px; opacity: 0; clip-path: inset(70.4% 0% 0% 0%); }
+    #campo-truck { position: absolute; left: 60px; top: 800px; width: 470px; height: 253px; opacity: 0; }
+    #campo-truck svg, .campo-ch svg { width: 100%; height: 100%; display: block; overflow: visible; }
+    .campo-ch { position: absolute; width: 220px; height: 560px; opacity: 0; }
+    #campo-asesor { left: 440px; top: 980px; }
+    #campo-lab { left: 600px; top: 985px; }
+    #campo-productor { left: 760px; top: 975px; }
+    #campo-pique { position: absolute; left: 70px; top: 960px; width: 394px; height: 600px; }
+    #campo-pique img { width: 100%; height: 100%; display: block; }
+    #campo-text { position: absolute; left: 70px; top: 250px; width: 880px; height: 420px; }
+    .campo-card { position: absolute; left: 0; top: 0; width: 880px; }
+    .campo-card > svg { position: absolute; inset: 0; width: 100%; height: 100%; overflow: visible; }
+    .campo-card .txt { position: relative; padding: 38px 46px 44px; display: flex; flex-direction: column; gap: 4px; }
+    .campo-card .hl { font-family: "Poppins", sans-serif; font-weight: 700; font-size: 92px; line-height: 1.08; color: #041E18; letter-spacing: -0.02em; white-space: nowrap; }
+    .campo-card .lead { font-family: "Poppins", sans-serif; font-weight: 400; font-size: 50px; line-height: 1.25; color: #041E18; white-space: nowrap; }
+    .campo-card .big { font-family: "Poppins", sans-serif; font-weight: 800; font-size: 112px; line-height: 1.1; color: #208471; letter-spacing: -0.02em; white-space: nowrap; }
+    #campo-l2, #campo-l3 { opacity: 0; }
+  </style>
+  <div id="campo" data-composition-id="campo" data-width="1080" data-height="1920">
+    <div id="campo-world">
+      <div id="campo-skyl" data-anima-procedural>
+        <svg id="campo-sky" class="campo-full" viewBox="0 0 1080 1920"></svg>
+        <svg id="campo-sun" viewBox="0 0 260 260"></svg>
+        <svg id="campo-hill" class="campo-full shadow" viewBox="0 0 1080 1920"></svg>
+      </div>
+      <div id="campo-fieldl" data-anima-procedural>
+        <svg id="campo-soil" class="campo-full shadow" viewBox="0 0 1080 1920"></svg>
+        <div id="campo-zones" class="campo-full"></div>
+        <div id="campo-truck" class="shadow-lg" data-hf-group="Camioneta Experta"><svg viewBox="0 0 520 280"></svg></div>
+      </div>
+      <div id="campo-fgl" data-anima-procedural>
+        <svg id="campo-ground" class="campo-full shadow-lg" viewBox="0 0 1080 1920"></svg>
+        <div id="campo-asesor" class="campo-ch shadow-lg" data-hf-group="Asesor Experta"></div>
+        <div id="campo-lab" class="campo-ch shadow-lg" data-hf-group="Laboratorista AgLab"></div>
+        <div id="campo-productor" class="campo-ch shadow-lg" data-hf-group="Productor"></div>
+        <div id="campo-pique" class="shadow-lg"><img src="assets/pique2.png" crossorigin="anonymous" alt="Pique"></div>
+      </div>
+    </div>
+    <div id="campo-text">
+      <div id="campo-l1" class="campo-card shadow-lg"><svg viewBox="0 0 880 400" preserveAspectRatio="none"></svg><div class="txt">
+        <div class="hl" data-fit>Asesores,</div><div class="hl" data-fit>laboratoristas,</div><div class="hl" data-fit>productores.</div></div></div>
+      <div id="campo-l2" class="campo-card shadow-lg"><svg viewBox="0 0 880 400" preserveAspectRatio="none"></svg><div class="txt">
+        <div class="hl" data-fit>Somos protectores</div><div class="hl" data-fit>del suelo</div><div class="hl" data-fit>argentino.</div></div></div>
+      <div id="campo-l3" class="campo-card shadow-lg"><svg viewBox="0 0 880 400" preserveAspectRatio="none"></svg><div class="txt">
+        <div class="lead" data-fit>En Experta cuidamos lo que</div><div class="lead" data-fit>realmente importa:</div><div class="big" data-fit>nuestro suelo.</div></div></div>
+    </div>
+    <div class="fiber"></div>
+  </div>
+  <script>
+    (() => {
+      const DUR = 9.4;
+      const P = window.paper;
+      const q = (s) => document.querySelector(s);
+      const tl = gsap.timeline({ paused: true });
+      const CUT = `<g filter="url(#cut)"><g filter="url(#rough)">`, END = `</g></g>`;
+
+      // ---------- sky, sun, far hill ----------
+      q("#campo-sky").innerHTML = `<path d="${P.rect(-10, -10, 1100, 1940, 5, 4, 30)}" fill="#F3E9D2"/>`;
+      q("#campo-sun").innerHTML = `<path d="${P.jagPath(Array.from({length: 20}, (_, i) => [130 + Math.cos(i / 20 * 6.283) * 120, 130 + Math.sin(i / 20 * 6.283) * 120]), 8, 3, 14)}" fill="#F7CB62" opacity=".7"/><path d="${P.jagPath(Array.from({length: 16}, (_, i) => [134 + Math.cos(i / 16 * 6.283) * 84, 128 + Math.sin(i / 16 * 6.283) * 84]), 9, 3, 12)}" fill="#F2A93B" opacity=".55"/>`;
+      q("#campo-hill").innerHTML = `<path d="${P.band(712, 400, 1080, 17, 22, 3)}" fill="#9DB98A"/>`;
+
+      // ---------- the lote: bare soil + three green management zones ----------
+      const VP = [540, 520], HZ = 760, BT = 1360;
+      const rowsAt = (col, w) => { let s = ""; for (let bx = -700; bx <= 1780; bx += 96) { const k = (HZ - VP[1]) / (BT - VP[1]); const tx = VP[0] + (bx - VP[0]) * k; s += `<path d="M${tx.toFixed(1)},${HZ} L${bx},${BT}" stroke="${col}" stroke-width="${w}" fill="none" stroke-linecap="round"/>`; } return s; };
+      q("#campo-soil").innerHTML = CUT + `<path d="${P.jagPath([[-30, HZ], [1110, HZ], [1110, BT], [-30, BT]], 31, 4, 26)}" fill="#8C6440"/>` + rowsAt("#74512F", 5) + END;
+      const Z = [
+        { id: "z1", col: "#8DBF5A", row: "#6F9F43", pts: [[-40, HZ], [330, HZ], [290, 960], [400, BT], [-40, BT]] },
+        { id: "z2", col: "#4E9E4A", row: "#3C833A", pts: [[330, HZ], [700, HZ], [770, 1010], [650, BT], [400, BT], [290, 960]] },
+        { id: "z3", col: "#208471", row: "#16695A", pts: [[700, HZ], [1120, HZ], [1120, BT], [650, BT], [770, 1010]] }
+      ];
+      let zh = "";
+      Z.forEach((z, zi) => {
+        const poly = z.pts.map(p => p.join(",")).join(" ");
+        let tufts = "";
+        [[820, 0.32], [900, 0.42], [1000, 0.55], [1120, 0.72], [1260, 0.92]].forEach(([y, s], ri) => {
+          const gap = 104 * s; for (let x = -20 + (ri % 2) * gap / 2; x < 1110; x += gap) {
+            tufts += `<g transform="translate(${(x - 30 * s).toFixed(1)},${(y - 200 * s).toFixed(1)}) scale(${s})">${P.plant(3 + (ri > 1 ? 1 : 0), zi * 1000 + ri * 97 + Math.round(x))}</g>`;
+          }
+        });
+        zh += `<svg id="campo-${z.id}" class="campo-zone" viewBox="0 0 1080 1920"><defs><clipPath id="campo-clip-${z.id}"><polygon points="${poly}"/></clipPath></defs>` +
+          `<g clip-path="url(#campo-clip-${z.id})"><path d="${P.jagPath(z.pts, 40 + zi, 3, 24)}" fill="${z.col}"/>${rowsAt(z.row, 6)}${tufts}</g>` +
+          `<polygon points="${poly}" fill="none" stroke="#3A2A1C" stroke-opacity=".25" stroke-width="3"/></svg>`;
+      });
+      q("#campo-zones").innerHTML = zh;
+
+      // ---------- foreground ground + soil profile ----------
+      const r = P.mulberry32(9); let pebbles = ""; for (let k = 0; k < 30; k++) pebbles += `<ellipse cx="${(r() * 1080).toFixed(0)}" cy="${(1650 + r() * 120).toFixed(0)}" rx="${(4 + r() * 7).toFixed(1)}" ry="${(3 + r() * 3).toFixed(1)}" fill="#3E3026"/>`;
+      let grass = ""; for (let x = -10; x < 1100; x += 24) grass += `<path d="M${x},${1356} L${x + 8},${1326 - (x * 7 % 13)} L${x + 16},${1356} Z" fill="#5E9A3C"/>`;
+      q("#campo-ground").innerHTML = CUT + `<path d="${P.band(1340, 620, 1080, 41, 8, 3)}" fill="#6FA84A"/>${grass}` +
+        `<path d="${P.band(1420, 540, 1080, 43, 10, 3)}" fill="#7A5A3A"/><path d="${P.band(1620, 340, 1080, 45, 12, 3)}" fill="#2B211A"/>${pebbles}` +
+        `<path d="${P.band(1790, 170, 1080, 47, 10, 3)}" fill="#7A4E2C"/>` + END;
+
+      // ---------- Experta truck (white + green, logo on the door) ----------
+      q("#campo-truck svg").innerHTML = CUT +
+        `<path d="${P.jagPath([[20, 108], [302, 108], [302, 200], [20, 200]], 61, 2, 20)}" fill="#F4F1EA"/>` +
+        `<path d="${P.jagPath([[300, 202], [300, 66], [318, 40], [422, 38], [452, 96], [506, 112], [508, 202]], 62, 2, 20)}" fill="#F7F5EF"/>` +
+        `<path d="M318,54 L414,52 L436,104 L318,104 Z" fill="#9DB8B0"/><path d="M326,60 L360,60 L340,98 L326,98 Z" fill="#C4D6D0" opacity=".7"/>` +
+        `<path d="M20,166 L508,166 L508,184 L20,184 Z" fill="#208471"/><path d="M20,184 L508,184 L508,191 L20,191 Z" fill="#1BAE70"/>` +
+        `<path d="M312,50 L312,200 M446,108 L446,200" stroke="#D2CDC1" stroke-width="3" fill="none"/><path d="M420,124 L438,124" stroke="#8A8F8A" stroke-width="5" stroke-linecap="round"/>` +
+        `<path d="M20,108 L302,108 L302,118 L20,118 Z" fill="#DAD5C9"/>` +
+        `<path d="M58,206 a52,48 0 0 1 104,0 Z M368,206 a52,48 0 0 1 104,0 Z" fill="#3A3530"/>` +
+        `<circle cx="110" cy="214" r="42" fill="#2A2622"/><circle cx="110" cy="214" r="17" fill="#B9B4AA"/><circle cx="420" cy="214" r="42" fill="#2A2622"/><circle cx="420" cy="214" r="17" fill="#B9B4AA"/>` +
+        `<path d="M494,122 L506,122 L506,142 L494,142 Z" fill="#F7CB62"/><path d="M470,198 L512,198 L512,210 L470,210 Z" fill="#8A8F8A"/>` + END +
+        `<image href="assets/experta-patch.png" x="326" y="110" width="96" height="64" preserveAspectRatio="xMidYMid meet"/>`;
+
+      // ---------- people (paper cut-outs, all looking up at the field) ----------
+      const head = (cx, cy, skinC, hairD, look) => `<ellipse cx="${cx}" cy="${cy}" rx="40" ry="46" fill="${skinC}"/>` + hairD +
+        `<ellipse cx="${cx + look * 16}" cy="${cy - 4}" rx="4.5" ry="5.5" fill="#1F1712"/><path d="M${cx + look * 8},${cy - 16} q${look * 9},-5 ${look * 18},-1" stroke="#2B1E16" stroke-width="4" fill="none" stroke-linecap="round"/>` +
+        `<path d="M${cx + look * 34},${cy + 2} l${look * 10},${12} l${-look * 10},${3} Z" fill="${skinC}" stroke="#00000022" stroke-width="1"/><path d="M${cx + look * 10},${cy + 24} q${look * 10},4 ${look * 18},-2" stroke="#6E3B24" stroke-width="3.5" fill="none" stroke-linecap="round"/>` +
+        `<ellipse cx="${cx - look * 26}" cy="${cy + 2}" rx="8" ry="11" fill="${skinC}" stroke="#00000022" stroke-width="1"/>`;
+      const shoes = (c) => `<ellipse cx="86" cy="542" rx="32" ry="14" fill="${c}"/><ellipse cx="138" cy="542" rx="32" ry="14" fill="${c}"/>`;
+      // asesor: vest #208471, holds a soil probe
+      q("#campo-asesor").innerHTML = `<svg viewBox="0 0 220 560">` + CUT +
+        `<path d="M72,330 L106,330 L104,532 L74,532 Z M118,330 L152,330 L150,532 L120,532 Z" fill="#3B3F3A"/>` + shoes("#4A2F1C") +
+        `<path d="M52,176 L28,330 L50,336 L72,200 Z" fill="#E8E2D4"/><path d="M168,176 L192,318 L170,326 L150,200 Z" fill="#E8E2D4"/>` +
+        `<circle cx="39" cy="340" r="14" fill="#C68B5F"/><path d="M180,250 L192,530" stroke="#7A7F7A" stroke-width="7" stroke-linecap="round"/><path d="M166,252 L196,248" stroke="#5A3A22" stroke-width="9" stroke-linecap="round"/><circle cx="181" cy="322" r="14" fill="#C68B5F"/>` +
+        `<path d="${P.jagPath([[56, 168], [164, 168], [170, 348], [50, 348]], 71, 2, 18)}" fill="#E8E2D4"/>` +
+        `<path d="${P.jagPath([[56, 172], [98, 170], [110, 236], [122, 170], [164, 172], [170, 350], [50, 350]], 72, 2, 18)}" fill="#208471"/>` +
+        `<path d="M110,236 L110,350" stroke="#16695A" stroke-width="3"/><rect x="128" y="204" width="26" height="26" rx="6" fill="#F3F1EA"/><path d="M133,219 l5,5 l10,-12 M136,212 l9,-7" stroke="#208471" stroke-width="3" fill="none" stroke-linecap="round"/>` +
+        `<path d="M98,136 L124,136 L124,174 L98,174 Z" fill="#B57C52"/>` +
+        head(112, 98, "#C68B5F", `<path d="M72,92 Q70,46 112,46 Q154,46 152,86 Q132,66 96,70 Q84,78 72,92 Z" fill="#2B1E16"/>`, 1) + END + `</svg>`;
+      // laboratorista: white lab coat, AgLab logo on the pocket, clipboard
+      q("#campo-lab").innerHTML = `<svg viewBox="0 0 220 560">` + CUT +
+        `<path d="M80,400 L106,400 L104,532 L80,532 Z M118,400 L144,400 L142,532 L118,532 Z" fill="#2E3B45"/>` + shoes("#2B211A") +
+        `<path d="M58,174 L34,350 L56,356 L78,200 Z" fill="#F7F4EC"/><circle cx="45" cy="360" r="13" fill="#E0AE86"/>` +
+        `<path d="${P.jagPath([[58, 166], [164, 166], [178, 426], [44, 426]], 81, 2, 18)}" fill="#F7F4EC"/>` +
+        `<path d="M96,166 L111,214 L126,166 Z" fill="#3E8E8A"/><path d="M96,166 L111,250 L111,426 M126,166 L111,250" stroke="#D9D4C8" stroke-width="3" fill="none"/>` +
+        `<rect x="66" y="222" width="38" height="46" rx="3" fill="#EFEBE1" stroke="#D2CCBE" stroke-width="2"/>` +
+        `<path d="M128,258 L170,256 L174,322 L132,324 Z" fill="#B88A55"/><path d="M134,266 L166,265 L168,316 L137,318 Z" fill="#FFF8EA"/><path d="M140,280 l22,0 M140,292 l20,0 M140,304 l16,0" stroke="#9A8B84" stroke-width="2.5"/>` +
+        `<path d="M162,174 L180,250 L150,292 L136,280 L158,250 L146,200 Z" fill="#F7F4EC"/><circle cx="142" cy="290" r="12" fill="#E0AE86"/>` +
+        `<path d="M98,134 L124,134 L124,170 L98,170 Z" fill="#CC9870"/>` +
+        `<path d="M140,70 Q178,78 168,128 Q160,150 146,140 Z" fill="#5A3522"/>` +
+        head(106, 98, "#E0AE86", `<path d="M66,96 Q60,46 108,44 Q150,46 146,84 Q118,60 80,78 Z" fill="#5A3522"/>`, -1) + END +
+        `<image href="assets/aglab-flask.png" x="72" y="227" width="26" height="36" preserveAspectRatio="xMidYMid meet"/></svg>`;
+      // productor: arms crossed, hat
+      q("#campo-productor").innerHTML = `<svg viewBox="0 0 220 560">` + CUT +
+        `<path d="M72,330 L106,330 L104,532 L74,532 Z M118,330 L152,330 L150,532 L120,532 Z" fill="#34495E"/>` + shoes("#5A3A22") +
+        `<path d="${P.jagPath([[54, 168], [166, 168], [170, 348], [50, 348]], 91, 2, 18)}" fill="#8E3B2E"/>` +
+        `<path d="M74,170 L72,348 M96,170 L96,348 M124,170 L124,348 M148,170 L150,348 M52,214 L168,214 M51,300 L169,300" stroke="#A9584A" stroke-width="7"/>` +
+        `<path d="M110,170 L110,348" stroke="#6E2C22" stroke-width="3"/><path d="M52,326 L168,326 L168,348 L52,348 Z" fill="#5A3A22"/>` +
+        `<path d="M46,190 Q34,248 56,262 L162,250 L156,232 L72,236 L70,196 Z" fill="#9A4536"/><path d="M174,190 Q190,250 164,268 L62,258 L66,238 L150,242 L150,196 Z" fill="#8E3B2E"/>` +
+        `<path d="M52,248 L162,250" stroke="#A9584A" stroke-width="5"/><circle cx="60" cy="258" r="13" fill="#B07850"/><circle cx="160" cy="244" r="13" fill="#B07850"/>` +
+        `<path d="M98,134 L124,134 L124,172 L98,172 Z" fill="#A06E48"/>` +
+        head(110, 100, "#B07850", `<path d="M96,126 q14,-8 30,0 q-15,6 -30,0 Z" fill="#4A3424"/>`, -1) +
+        `<path d="M40,64 Q110,46 180,64 Q182,74 168,74 L52,74 Q38,74 40,64 Z" fill="#6E5236"/><path d="M74,64 Q74,22 110,22 Q146,22 146,64 Z" fill="#7E603F"/><path d="M74,56 L146,56 L146,64 L74,64 Z" fill="#3E2C1C"/>` + END + `</svg>`;
+
+      // text cards
+      document.querySelectorAll("#campo .campo-card > svg").forEach((s, i) => { s.innerHTML = `<path d="${P.rect(4, 4, 872, 392, 140 + i, 3, 26)}" fill="#FFF8EA"/>`; });
+
+      // ---------- timeline: slow, clean, no overshoot ----------
+      const E = "power2.out", S = "sine.inOut";
+      // the lote grows by zone in three soft steps
+      ["#campo-z1", "#campo-z2", "#campo-z3"].forEach((sel, i) => {
+        tl.fromTo(sel, { opacity: 0, clipPath: "inset(70.4% 0% 0% 0%)" }, { opacity: 1, clipPath: "inset(38% 0% 0% 0%)", duration: 1.3, ease: S, id: `campo-zona-${i + 1}` }, 0.6 + 1.2 * i);
+      });
+      tl.fromTo("#campo-sun", { y: 760 }, { y: 520, duration: 5.5, ease: S, id: "campo-sol" }, 0);
+      // the truck rolls in and stops
+      tl.fromTo("#campo-truck", { opacity: 0, x: -520 }, { opacity: 1, x: 0, duration: 1.9, ease: "power3.out", id: "campo-camioneta-in" }, 0.8);
+      // the team arrives calmly
+      [["#campo-asesor", 2.9], ["#campo-lab", 3.7], ["#campo-productor", 4.5]].forEach(([sel, at], i) => {
+        tl.fromTo(sel, { opacity: 0, x: 70 }, { opacity: 1, x: 0, duration: 1.1, ease: E, id: `campo-persona-in-${i}` }, at);
+      });
+      // text cards: fade + soft rise
+      tl.fromTo("#campo-l1", { opacity: 1, y: 0 }, { opacity: 0, y: -30, duration: 0.35, ease: "power2.in", id: "campo-l1-out" }, 1.9);
+      tl.fromTo("#campo-l2", { opacity: 0, y: 40 }, { opacity: 1, y: 0, duration: 0.6, ease: E, id: "campo-l2-in" }, 2.25);
+      tl.fromTo("#campo-l2", { opacity: 1, y: 0 }, { opacity: 0, y: -30, duration: 0.35, ease: "power2.in", immediateRender: false, id: "campo-l2-out" }, 4.75);
+      tl.fromTo("#campo-l3", { opacity: 0, y: 40 }, { opacity: 1, y: 0, duration: 0.6, ease: E, id: "campo-l3-in" }, 5.15);
+      tl.fromTo("#campo-l3", { opacity: 1, y: 0 }, { opacity: 0, y: -30, duration: 0.35, ease: "power2.in", immediateRender: false, id: "campo-l3-out" }, 8.7);
+
+      // ---------- parallax drift of the three planes ----------
+      const sky = q("#campo-skyl"), field = q("#campo-fieldl"), fg = q("#campo-fgl");
+      motion.drive(tl, DUR, (t) => {
+        const p = motion.tween(t, 0, DUR, 0, 1, "soft");
+        const x = motion.tween(t, 8.4, 1.0, 0, 1, "in");
+        sky.style.translate = `0px ${(p * 16 - x * 20).toFixed(2)}px`;
+        field.style.translate = `0px ${(p * -14 - x * 50).toFixed(2)}px`;
+        fg.style.translate = `${(p * -12).toFixed(2)}px ${(p * -34 - x * 110).toFixed(2)}px`;
+      });
+      tl.set({}, {}, DUR);
+      window.__timelines["campo"] = tl;
+    })();
+  </script>
+</template>

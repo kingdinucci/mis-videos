@@ -1,0 +1,14 @@
+:root {
+  --kraft-dark: #6B4A2E; --kraft: #A0764B; --crop: #6FA84A; --sky: #F3E9D2;
+  --exp-green: #208471; --exp-bright: #1BAE70; --exp-aqua: #22BC9F; --night: #041E18; --exp-grey: #4E5652;
+  --color-ground: #6B4A2E; --color-ink: #041E18; --color-muted: #4E5652; --color-accent: #208471;
+  --card: #FFF8EA;
+}
+html, body { margin: 0; background: #6B4A2E; }
+* { box-sizing: border-box; }
+.safe { position: absolute; inset: 230px 130px 384px 65px; }
+.pp { font-family: "Poppins", sans-serif; }
+.abs { position: absolute; }
+.shadow { filter: drop-shadow(5px 8px 3px rgba(40, 22, 8, 0.38)); }
+.shadow-lg { filter: drop-shadow(7px 10px 4px rgba(30, 16, 6, 0.42)); }
+.fiber { position: absolute; inset: 0; background: url(assets/fiber.jpg) center / cover; mix-blend-mode: soft-light; opacity: 0.75; pointer-events: none; z-index: 900; }
