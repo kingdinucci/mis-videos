@@ -10,7 +10,9 @@
     #cierre-card .txt { position: relative; padding: 40px 44px 46px; display: flex; flex-direction: column; gap: 2px; }
     #cierre-card .ln { font-family: "Poppins", sans-serif; font-weight: 800; font-size: 72px; line-height: 1.1; color: #FFFFFF; letter-spacing: -0.01em; white-space: nowrap; }
     #cierre-pique { position: absolute; left: 706px; top: 800px; width: 250px; height: 381px; opacity: 0; }
-    #cierre-pique img { width: 100%; height: 100%; display: block; }
+    #cierre-pique img { position: absolute; left: 0; top: 0; width: 100%; height: 100%; display: block; }
+    #cierre-prig { position: absolute; inset: 0; transform-origin: 50% 97%; }
+    #cierre-parm { transform-origin: 13.97% 52.6%; }
     .cierre-logo { position: absolute; top: 1250px; width: 420px; height: 240px; opacity: 0; }
     .cierre-logo img { position: absolute; display: block; filter: drop-shadow(5px 9px 6px rgba(0, 0, 0, 0.45)); }
     #cierre-logo-experta { left: 80px; }
@@ -30,7 +32,7 @@
         <svg viewBox="0 0 600 260" preserveAspectRatio="none"></svg>
         <div class="txt"><div class="ln" data-fit>CUIDARLO TE</div><div class="ln" data-fit>HACE EXPERTO.</div></div>
       </div>
-      <div id="cierre-pique" class="shadow-lg" data-hf-group="Pique"><img src="assets/pique2.png" crossorigin="anonymous" alt="Pique"></div>
+      <div id="cierre-pique" class="shadow-lg" data-hf-group="Pique"><div id="cierre-prig"><img id="cierre-parm" src="assets/pique3-arm-clean.png" crossorigin="anonymous" alt=""><img src="assets/pique3-body.png" crossorigin="anonymous" alt="Pique"><img src="assets/pique3-cap.png" crossorigin="anonymous" alt=""></div></div>
       <div id="cierre-logo-experta" class="cierre-logo" data-hf-group="Logo Experta"><img src="assets/experta-sticker.png" crossorigin="anonymous" alt="Experta"></div>
       <div id="cierre-logo-aglab" class="cierre-logo" data-hf-group="Logo AgLab"><img src="assets/aglab-sticker.png" crossorigin="anonymous" alt="AgLab"></div>
     </div>
@@ -38,7 +40,10 @@
   </div>
   <script>
     (() => {
-      const DUR = 5.4;
+      const DUR = 10.95;
+      // jingle enters 0.25 s into this scene (7.15 s of escena 9); beat grid detected on montaje/jingle.mp3 (~136 BPM)
+      const J0 = 0.25, J_END = 9.2;
+      const BEATS = [0.163, 0.58, 0.975, 1.37, 1.788, 2.229, 2.67, 3.111, 3.529, 3.994, 4.435, 4.876, 5.317, 5.759, 6.153, 6.548, 6.966, 7.384, 7.825, 8.29, 8.707, 9.172].map((b) => b + J0);
       const P = window.paper;
       const q = (s) => document.querySelector(s);
       const tl = gsap.timeline({ paused: true });
@@ -47,20 +52,32 @@
 
       const E = "power2.out";
       // claim lines: fade + soft rise, one after the other
-      [1, 2, 3].forEach((n, i) => {
-        tl.fromTo(`#cierre-line-${n}`, { opacity: 0, y: 46 }, { opacity: 1, y: 0, duration: 0.9, ease: E, id: `cierre-claim-in-${n}` }, 0.6 + 0.28 * i);
+      [J0 + 0.0, J0 + 1.16, J0 + 1.5].forEach((at, i) => {
+        tl.fromTo(`#cierre-line-${i + 1}`, { opacity: 0, y: 46 }, { opacity: 1, y: 0, duration: 0.6, ease: E, id: `cierre-claim-in-${i + 1}` }, at);
       });
       // Pique arrives beside the claim and stays still
-      tl.fromTo("#cierre-pique", { opacity: 0, x: 50 }, { opacity: 1, x: 0, duration: 1.1, ease: E, id: "cierre-pique-in" }, 1.0);
+      tl.fromTo("#cierre-pique", { opacity: 0, x: 50 }, { opacity: 1, x: 0, duration: 1.1, ease: E, id: "cierre-pique-in" }, 0.4);
       // green card: calm descent, settles on the stamp sound (2.5)
-      tl.fromTo("#cierre-card", { opacity: 0, y: -40 }, { opacity: 1, y: 0, duration: 0.7, ease: "power3.out", id: "cierre-card-in" }, 1.8);
+      tl.fromTo("#cierre-card", { opacity: 0, y: -40 }, { opacity: 1, y: 0, duration: 0.7, ease: "power3.out", id: "cierre-card-in" }, J0 + 4.54);
       // paper logos
-      tl.fromTo("#cierre-logo-experta", { opacity: 0, y: 40 }, { opacity: 1, y: 0, duration: 0.8, ease: E, id: "cierre-logo-experta-in" }, 2.7);
-      tl.fromTo("#cierre-logo-aglab", { opacity: 0, y: 40 }, { opacity: 1, y: 0, duration: 0.8, ease: E, id: "cierre-logo-aglab-in" }, 3.0);
+      tl.fromTo("#cierre-logo-experta", { opacity: 0, y: 40 }, { opacity: 1, y: 0, duration: 0.8, ease: E, id: "cierre-logo-experta-in" }, BEATS[17]);
+      tl.fromTo("#cierre-logo-aglab", { opacity: 0, y: 40 }, { opacity: 1, y: 0, duration: 0.8, ease: E, id: "cierre-logo-aglab-in" }, BEATS[18]);
 
       // the whole stage slides up gently while the scene fades in (parallax with the ground)
-      const stage = q("#cierre-stage"), bg = q("#cierre-bg");
+      const stage = q("#cierre-stage"), bg = q("#cierre-bg"), prig = q("#cierre-prig"), parm = q("#cierre-parm");
+      // beat phase: integer on each beat, linear in between
+      const phase = (t) => {
+        if (t <= BEATS[0]) return 0;
+        for (let k = 0; k < BEATS.length - 1; k++) if (t < BEATS[k + 1]) return k + (t - BEATS[k]) / (BEATS[k + 1] - BEATS[k]);
+        const last = BEATS.length - 1, d = BEATS[last] - BEATS[last - 1];
+        return last + (t - BEATS[last]) / d;
+      };
       motion.drive(tl, DUR, (t) => {
+        // brand sway on the beat: arm swings once per two beats, torso rocks once per four; soft envelope in/out, no jumps
+        const env = motion.tween(t, J0, 0.9, 0, 1, "soft") * (1 - motion.tween(t, J0 + J_END - 0.6, 0.6, 0, 1, "soft"));
+        const ph = phase(t);
+        parm.style.transform = `rotate(${(env * (2 + 10 * Math.cos(Math.PI * ph))).toFixed(2)}deg)`;
+        prig.style.transform = `rotate(${(env * 2.2 * Math.sin(Math.PI * ph / 2)).toFixed(2)}deg)`;
         const p = motion.tween(t, 0, 1.4, 0, 1, "out");
         stage.style.translate = `0px ${((1 - p) * 70).toFixed(2)}px`;
         bg.style.translate = `0px ${((1 - p) * 30).toFixed(2)}px`;

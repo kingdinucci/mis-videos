@@ -3,5 +3,5 @@ gsap.defaults({ ease: "power2.inOut" });
 const tl = gsap.timeline({ paused: true });
 gsap.set("#cierre", { opacity: 0 });
 // fade campo -> cierre
-tl.fromTo("#campo", { opacity: 1 }, { opacity: 0, duration: 0.8, ease: "none", immediateRender: false }, 8.6);
-tl.fromTo("#cierre", { opacity: 0 }, { opacity: 1, duration: 0.8, ease: "none", immediateRender: false }, 8.6);
+tl.fromTo("#campo", { opacity: 1 }, { opacity: 0, duration: 0.6, ease: "none", immediateRender: false }, 6.9);
+tl.fromTo("#cierre", { opacity: 0 }, { opacity: 1, duration: 0.6, ease: "none", immediateRender: false }, 6.9);

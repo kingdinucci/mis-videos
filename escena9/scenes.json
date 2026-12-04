@@ -1,31 +1,195 @@
-{"v": 1, "width": 1080, "height": 1920, "background": "#6B4A2E",
+{
+ "v": 1,
+ "width": 1080,
+ "height": 1920,
+ "background": "#6B4A2E",
  "plan": "mood: illustrated · Cut paper (paleta Experta: verde noche #041E18, verdes de marca y papel/tierra; Poppins del brief; motion institucional suave, sin rebotes)\nno component fits: plano de cierre con guion fijo, todo en papel recortado\nstyleframe 0.00s: lote en tierra bajo cielo de papel, Pique nuevo adelante con mano en la cintura, texto 'Asesores, laboratoristas, productores.'\nstyleframe 4.60s: el lote ya en tres verdes; camioneta Experta detrás, asesor, laboratorista y productor entrando, todos mirando el lote\nstyleframe 7.20s: composición completa, tarjeta 'En Experta cuidamos lo que realmente importa: nuestro suelo.'\nstyleframe 11.40s: verde noche, 'EL SUELO / ES DE / TODOS.', tarjeta verde 'CUIDARLO TE HACE EXPERTO.', Pique completo a la derecha\nstyleframe 13.80s: logos en papel abajo (parche Experta y AgLab), todo quieto",
  "scenes": [
-  {"id": "campo", "name": "El lote y el equipo", "dur": 9.4, "desc": "El lote crece en tres ambientes; llegan la camioneta, el asesor, la laboratorista y el productor junto a Pique."},
-  {"id": "cierre", "name": "Claim y firma", "dur": 5.4, "desc": "Sobre verde noche entran el claim, la tarjeta verde con golpe de sello, los logos en papel y Pique sereno.", "in": {"kind": "fade", "overlap": 0.8}}
+  {
+   "id": "campo",
+   "name": "El lote y el equipo",
+   "dur": 7.6,
+   "desc": "El lote crece en tres ambientes; llegan la camioneta, el asesor, la laboratorista y el productor junto a Pique."
+  },
+  {
+   "id": "cierre",
+   "name": "Claim y firma",
+   "dur": 10.95,
+   "desc": "Sobre verde noche entran el claim, la tarjeta verde con golpe de sello, los logos en papel y Pique sereno.",
+   "in": {
+    "kind": "fade",
+    "overlap": 0.7
+   }
+  }
  ],
  "layers": [],
  "audio": [
-  {"id": "viento-1", "src": "assets/sfx/whoosh/airy-whoosh-01.flac", "scene": "campo", "at": 0, "volume": 0.12, "sound": "sfx"},
-  {"id": "crece-1", "src": "assets/sfx/tiles/paper-tiles-03.flac", "scene": "campo", "at": 0.8, "volume": 0.06, "sound": "sfx"},
-  {"id": "camioneta-llega", "src": "assets/sfx/transition/airy-whoosh-long-tail.flac", "scene": "campo", "at": 1.4, "volume": 0.1, "sound": "sfx"},
-  {"id": "crece-2", "src": "assets/sfx/tiles/paper-tiles-03.flac", "scene": "campo", "at": 2.0, "volume": 0.055, "sound": "sfx"},
-  {"id": "texto-2", "src": "assets/sfx/foley/paper-flap-01.flac", "scene": "campo", "at": 2.2, "volume": 0.04, "sound": "sfx"},
-  {"id": "motor-apaga", "src": "assets/sfx/impact/sub-drop-long.flac", "scene": "campo", "at": 2.28, "duration": 1.6, "volume": 0.17, "sound": "sfx"},
-  {"id": "puerta", "src": "assets/sfx/foley/disk-mechanism-close.flac", "scene": "campo", "at": 2.62, "volume": 0.1, "sound": "sfx"},
-  {"id": "asesor-entra", "src": "assets/sfx/foley/paper-turn-05.flac", "scene": "campo", "at": 2.96, "volume": 0.095, "sound": "sfx"},
-  {"id": "crece-3", "src": "assets/sfx/tiles/paper-tiles-03.flac", "scene": "campo", "at": 3.2, "volume": 0.065, "sound": "sfx"},
-  {"id": "viento-2", "src": "assets/sfx/whoosh/airy-whoosh-02.flac", "scene": "campo", "at": 3.6, "volume": 0.14, "sound": "sfx"},
-  {"id": "lab-entra", "src": "assets/sfx/foley/paper-turn-03.flac", "scene": "campo", "at": 3.66, "volume": 0.1, "sound": "sfx"},
-  {"id": "productor-entra", "src": "assets/sfx/foley/paper-turn-04.flac", "scene": "campo", "at": 4.5, "volume": 0.07, "sound": "sfx"},
-  {"id": "texto-3", "src": "assets/sfx/foley/paper-flap-02.flac", "scene": "campo", "at": 5.1, "volume": 0.05, "sound": "sfx"},
-  {"id": "viento-3", "src": "assets/sfx/whoosh/airy-whoosh-04.flac", "scene": "campo", "at": 6.8, "volume": 0.1, "sound": "sfx"},
-  {"id": "pasaje", "src": "assets/sfx/foley/rustle-whoosh.flac", "scene": "campo", "at": 8.55, "volume": 0.07, "sound": "sfx"},
-  {"id": "claim-entra", "src": "assets/sfx/foley/paper-turn-07.flac", "scene": "cierre", "at": 0.55, "volume": 0.08, "sound": "sfx"},
-  {"id": "pique-entra", "src": "assets/sfx/foley/paper-turn-05.flac", "scene": "cierre", "at": 0.96, "volume": 0.09, "sound": "sfx"},
-  {"id": "sello-golpe", "src": "assets/sfx/impact/boom-door.flac", "scene": "cierre", "at": 2.385, "volume": 0.23, "sound": "sfx"},
-  {"id": "sello", "src": "assets/sfx/foley/wood-blocks-02.flac", "scene": "cierre", "at": 2.45, "volume": 0.13, "sound": "sfx"},
-  {"id": "logo-1", "src": "assets/sfx/foley/paper-flap-02.flac", "scene": "cierre", "at": 3.0, "volume": 0.06, "sound": "sfx"},
-  {"id": "logo-2", "src": "assets/sfx/tiles/paper-tiles-02.flac", "scene": "cierre", "at": 3.3, "volume": 0.07, "sound": "sfx"}
+  {
+   "id": "viento-1",
+   "src": "assets/sfx/whoosh/airy-whoosh-01.flac",
+   "scene": "campo",
+   "at": 0,
+   "volume": 0.12,
+   "sound": "sfx"
+  },
+  {
+   "id": "crece-1",
+   "src": "assets/sfx/tiles/paper-tiles-03.flac",
+   "scene": "campo",
+   "at": 0.8,
+   "volume": 0.06,
+   "sound": "sfx"
+  },
+  {
+   "id": "camioneta-llega",
+   "src": "assets/sfx/transition/airy-whoosh-long-tail.flac",
+   "scene": "campo",
+   "at": 1.4,
+   "volume": 0.1,
+   "sound": "sfx"
+  },
+  {
+   "id": "crece-2",
+   "src": "assets/sfx/tiles/paper-tiles-03.flac",
+   "scene": "campo",
+   "at": 2.0,
+   "volume": 0.055,
+   "sound": "sfx"
+  },
+  {
+   "id": "texto-2",
+   "src": "assets/sfx/foley/paper-flap-01.flac",
+   "scene": "campo",
+   "at": 4.0,
+   "volume": 0.04,
+   "sound": "sfx"
+  },
+  {
+   "id": "motor-apaga",
+   "src": "assets/sfx/impact/sub-drop-long.flac",
+   "scene": "campo",
+   "at": 2.28,
+   "duration": 1.6,
+   "volume": 0.17,
+   "sound": "sfx"
+  },
+  {
+   "id": "puerta",
+   "src": "assets/sfx/foley/disk-mechanism-close.flac",
+   "scene": "campo",
+   "at": 2.62,
+   "volume": 0.1,
+   "sound": "sfx"
+  },
+  {
+   "id": "asesor-entra",
+   "src": "assets/sfx/foley/paper-turn-05.flac",
+   "scene": "campo",
+   "at": 2.96,
+   "volume": 0.095,
+   "sound": "sfx"
+  },
+  {
+   "id": "crece-3",
+   "src": "assets/sfx/tiles/paper-tiles-03.flac",
+   "scene": "campo",
+   "at": 3.2,
+   "volume": 0.065,
+   "sound": "sfx"
+  },
+  {
+   "id": "viento-2",
+   "src": "assets/sfx/whoosh/airy-whoosh-02.flac",
+   "scene": "campo",
+   "at": 3.6,
+   "volume": 0.14,
+   "sound": "sfx"
+  },
+  {
+   "id": "lab-entra",
+   "src": "assets/sfx/foley/paper-turn-03.flac",
+   "scene": "campo",
+   "at": 3.66,
+   "volume": 0.1,
+   "sound": "sfx"
+  },
+  {
+   "id": "productor-entra",
+   "src": "assets/sfx/foley/paper-turn-04.flac",
+   "scene": "campo",
+   "at": 4.5,
+   "volume": 0.07,
+   "sound": "sfx"
+  },
+  {
+   "id": "viento-3",
+   "src": "assets/sfx/whoosh/airy-whoosh-04.flac",
+   "scene": "campo",
+   "at": 6.8,
+   "volume": 0.1,
+   "sound": "sfx"
+  },
+  {
+   "id": "pasaje",
+   "src": "assets/sfx/foley/rustle-whoosh.flac",
+   "scene": "campo",
+   "at": 6.85,
+   "volume": 0.07,
+   "sound": "sfx"
+  },
+  {
+   "id": "claim-entra",
+   "src": "assets/sfx/foley/paper-turn-07.flac",
+   "scene": "cierre",
+   "at": 0.2,
+   "volume": 0.08,
+   "sound": "sfx"
+  },
+  {
+   "id": "pique-entra",
+   "src": "assets/sfx/foley/paper-turn-05.flac",
+   "scene": "cierre",
+   "at": 0.4,
+   "volume": 0.09,
+   "sound": "sfx"
+  },
+  {
+   "id": "sello-golpe",
+   "src": "assets/sfx/impact/boom-door.flac",
+   "scene": "cierre",
+   "at": 5.375,
+   "volume": 0.23,
+   "sound": "sfx"
+  },
+  {
+   "id": "sello",
+   "src": "assets/sfx/foley/wood-blocks-02.flac",
+   "scene": "cierre",
+   "at": 5.44,
+   "volume": 0.13,
+   "sound": "sfx"
+  },
+  {
+   "id": "logo-1",
+   "src": "assets/sfx/foley/paper-flap-02.flac",
+   "scene": "cierre",
+   "at": 7.93,
+   "volume": 0.06,
+   "sound": "sfx"
+  },
+  {
+   "id": "logo-2",
+   "src": "assets/sfx/tiles/paper-tiles-02.flac",
+   "scene": "cierre",
+   "at": 8.38,
+   "volume": 0.07,
+   "sound": "sfx"
+  }
  ],
- "fonts": ["fonts/poppins.css"], "scripts": ["paper.js"]}
+ "fonts": [
+  "fonts/poppins.css"
+ ],
+ "scripts": [
+  "paper.js"
+ ]
+}

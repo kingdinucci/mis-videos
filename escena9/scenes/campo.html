@@ -74,7 +74,7 @@
   </div>
   <script>
     (() => {
-      const DUR = 9.4;
+      const DUR = 7.6;
       const P = window.paper;
       const q = (s) => document.querySelector(s);
       const tl = gsap.timeline({ paused: true });
@@ -187,32 +187,30 @@
         tl.fromTo(sel, { opacity: 0, x: 70 }, { opacity: 1, x: 0, duration: 1.1, ease: E, id: `campo-persona-in-${i}` }, at);
       });
       // text cards: fade + soft rise
-      tl.fromTo("#campo-l1", { opacity: 1, y: 0 }, { opacity: 0, y: -30, duration: 0.35, ease: "power2.in", id: "campo-l1-out" }, 1.9);
-      tl.fromTo("#campo-l2", { opacity: 0, y: 40 }, { opacity: 1, y: 0, duration: 0.6, ease: E, id: "campo-l2-in" }, 2.25);
-      tl.fromTo("#campo-l2", { opacity: 1, y: 0 }, { opacity: 0, y: -30, duration: 0.35, ease: "power2.in", immediateRender: false, id: "campo-l2-out" }, 4.75);
-      tl.fromTo("#campo-l3", { opacity: 0, y: 40 }, { opacity: 1, y: 0, duration: 0.6, ease: E, id: "campo-l3-in" }, 5.15);
-      tl.fromTo("#campo-l3", { opacity: 1, y: 0 }, { opacity: 0, y: -30, duration: 0.35, ease: "power2.in", immediateRender: false, id: "campo-l3-out" }, 8.7);
+      tl.fromTo("#campo-l1", { opacity: 1, y: 0 }, { opacity: 0, y: -30, duration: 0.35, ease: "power2.in", id: "campo-l1-out" }, 3.7);
+      tl.fromTo("#campo-l2", { opacity: 0, y: 40 }, { opacity: 1, y: 0, duration: 0.6, ease: E, id: "campo-l2-in" }, 4.05);
+      tl.fromTo("#campo-l2", { opacity: 1, y: 0 }, { opacity: 0, y: -30, duration: 0.35, ease: "power2.in", immediateRender: false, id: "campo-l2-out" }, 7.1);
 
-      // ---------- Pique checks a paper phone and winks (4.8 - 8.0 s) ----------
+      // ---------- Pique checks a paper phone and winks (4.0 - 7.0 s) ----------
       tl.set("#campo-pique", { transformOrigin: "50% 100%" }, 0);
-      tl.fromTo("#campo-phone", { opacity: 0, y: 70, rotation: 4 }, { opacity: 1, y: 0, rotation: -10, duration: 0.9, ease: E, id: "campo-cel-in" }, 4.8);
-      tl.fromTo("#campo-thumb", { opacity: 0, y: 70 }, { opacity: 1, y: 0, duration: 0.9, ease: E, id: "campo-pulgar-in" }, 4.8);
-      tl.fromTo("#campo-pique", { rotation: 0 }, { rotation: -2.5, duration: 1.0, ease: S, id: "campo-pique-mira" }, 4.8);
+      tl.fromTo("#campo-phone", { opacity: 0, y: 70, rotation: 4 }, { opacity: 1, y: 0, rotation: -10, duration: 0.8, ease: E, id: "campo-cel-in" }, 4.0);
+      tl.fromTo("#campo-thumb", { opacity: 0, y: 70 }, { opacity: 1, y: 0, duration: 0.8, ease: E, id: "campo-pulgar-in" }, 4.0);
+      tl.fromTo("#campo-pique", { rotation: 0 }, { rotation: -2.5, duration: 0.9, ease: S, id: "campo-pique-mira" }, 4.0);
       // looks at it for 1 s: screen breathes softly
-      tl.fromTo("#campo-phone .glow", { opacity: 0 }, { opacity: 0.22, duration: 0.5, ease: S, yoyo: true, repeat: 1, id: "campo-cel-brillo" }, 5.75);
+      tl.fromTo("#campo-phone .glow", { opacity: 0 }, { opacity: 0.22, duration: 0.5, ease: S, yoyo: true, repeat: 1, id: "campo-cel-brillo" }, 4.8);
       // wink on the right eye: kraft lid comes down and lifts again
-      tl.fromTo("#campo-lid", { scaleY: 0 }, { scaleY: 1, duration: 0.16, ease: "power2.inOut", id: "campo-guino-cierra" }, 6.8);
-      tl.fromTo("#campo-lid", { scaleY: 1 }, { scaleY: 0, duration: 0.24, ease: "power2.inOut", immediateRender: false, id: "campo-guino-abre" }, 7.08);
+      tl.fromTo("#campo-lid", { scaleY: 0 }, { scaleY: 1, duration: 0.16, ease: "power2.inOut", id: "campo-guino-cierra" }, 5.85);
+      tl.fromTo("#campo-lid", { scaleY: 1 }, { scaleY: 0, duration: 0.24, ease: "power2.inOut", immediateRender: false, id: "campo-guino-abre" }, 6.13);
       // phone goes away, Pique back upright
-      tl.fromTo("#campo-phone", { opacity: 1, y: 0, rotation: -10 }, { opacity: 0, y: 70, rotation: 4, duration: 0.8, ease: "power2.in", immediateRender: false, id: "campo-cel-out" }, 7.45);
-      tl.fromTo("#campo-thumb", { opacity: 1, y: 0 }, { opacity: 0, y: 70, duration: 0.8, ease: "power2.in", immediateRender: false, id: "campo-pulgar-out" }, 7.45);
-      tl.fromTo("#campo-pique", { rotation: -2.5 }, { rotation: 0, duration: 1.0, ease: S, immediateRender: false, id: "campo-pique-vuelve" }, 7.4);
+      tl.fromTo("#campo-phone", { opacity: 1, y: 0, rotation: -10 }, { opacity: 0, y: 70, rotation: 4, duration: 0.7, ease: "power2.in", immediateRender: false, id: "campo-cel-out" }, 6.3);
+      tl.fromTo("#campo-thumb", { opacity: 1, y: 0 }, { opacity: 0, y: 70, duration: 0.7, ease: "power2.in", immediateRender: false, id: "campo-pulgar-out" }, 6.3);
+      tl.fromTo("#campo-pique", { rotation: -2.5 }, { rotation: 0, duration: 0.8, ease: S, immediateRender: false, id: "campo-pique-vuelve" }, 6.3);
 
       // ---------- parallax drift of the three planes ----------
       const sky = q("#campo-skyl"), field = q("#campo-fieldl"), fg = q("#campo-fgl");
       motion.drive(tl, DUR, (t) => {
         const p = motion.tween(t, 0, DUR, 0, 1, "soft");
-        const x = motion.tween(t, 8.4, 1.0, 0, 1, "in");
+        const x = motion.tween(t, 6.6, 1.0, 0, 1, "in");
         sky.style.translate = `0px ${(p * 16 - x * 20).toFixed(2)}px`;
         field.style.translate = `0px ${(p * -14 - x * 50).toFixed(2)}px`;
         fg.style.translate = `${(p * -12).toFixed(2)}px ${(p * -34 - x * 110).toFixed(2)}px`;
