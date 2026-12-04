@@ -40,9 +40,14 @@
     #lab-display { position: absolute; left: 40px; top: 20px; width: 220px; height: 70px; border-radius: 8px; display: flex; align-items: center; justify-content: center; font-family: var(--font-display); font-weight: 600; font-size: 46px; color: #1BAE70; font-variant-numeric: tabular-nums; }
     /* footer */
     #lab-footer { position: absolute; left: 250px; top: 1590px; width: 580px; height: 196px; }
-    #lab-footer-bg { position: absolute; inset: 0; border-radius: 10px; }
-    #lab-footer-bar { position: absolute; left: 0; right: 0; bottom: 0; height: 14px; border-radius: 0 0 10px 10px; background: #041E18; }
-    #lab-footer img { position: absolute; left: 70px; top: 26px; width: 440px; height: 162px; object-fit: contain; }
+    #lab-footer .aglab-cut { position: absolute; left: 70px; top: 26px; width: 440px; height: 162px; }
+    /* AgLab papercut sticker (same in escenas 5, 6, 7) */
+    .aglab-cut { position: relative; transform: rotate(-1deg); filter: drop-shadow(0 6px 10px rgba(0, 0, 0, .25)); }
+    .aglab-cut-art { position: relative; width: 100%; height: 100%;
+      filter: drop-shadow(5px 0 0 #FFFFFF) drop-shadow(-5px 1px 0 #FFFFFF) drop-shadow(1px 6px 0 #FFFFFF) drop-shadow(-1px -5px 0 #FFFFFF) drop-shadow(1px -1px 0 #FFFFFF); }
+    .aglab-cut-art img { display: block; width: 100%; height: 100%; object-fit: contain; }
+    .aglab-cut-tex { position: absolute; inset: 0; background: url(assets/aglab-fiber.png) 0 0 / 256px 256px; mix-blend-mode: multiply; opacity: .18; pointer-events: none;
+      -webkit-mask: url(assets/aglab.png) center / contain no-repeat; mask: url(assets/aglab.png) center / contain no-repeat; }
   </style>
   <div id="lab" data-composition-id="lab" data-width="1080" data-height="1920">
     <svg width="0" height="0" style="position:absolute">
@@ -178,10 +183,8 @@
     </div>
 
     <!-- reel footer -->
-    <div id="lab-footer" class="lab-shs" data-hf-group="Pie AgLab">
-      <div id="lab-footer-bg" class="lab-paper" style="filter:url(#lab-rough)"></div>
-      <div id="lab-footer-bar"></div>
-      <img src="assets/aglab.png" crossorigin="anonymous" alt="AgLab Laboratorio Agronómico">
+    <div id="lab-footer" data-hf-group="Pie AgLab">
+      <div class="aglab-cut"><div class="aglab-cut-art"><img src="assets/aglab.png" crossorigin="anonymous" alt="AgLab Laboratorio Agronómico"><div class="aglab-cut-tex"></div></div></div>
     </div>
     <div id="lab-bgtex"></div>
   </div>

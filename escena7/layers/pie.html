@@ -1,15 +1,19 @@
 <template>
   <style>
     #pie { position: absolute; inset: 0; pointer-events: none; }
-    #pie-strip { position: absolute; left: -40px; right: -40px; top: 1704px; bottom: -60px; background-color: #FFFFFF; filter: url(#pf-rough) drop-shadow(0 -5px 0 rgba(4, 30, 24, 0.12)) drop-shadow(0 -6px 14px rgba(4, 30, 24, 0.2)); }
-    #pie-band { position: absolute; left: 0; right: 0; top: 1704px; height: 10px; background: #1BAE70; }
     #pie-logo-wrap { position: absolute; left: 0; right: 0; top: 1714px; height: 206px; display: flex; align-items: center; justify-content: center; padding-bottom: 20px; box-sizing: border-box; }
-    #pie-logo { height: 116px; width: auto; display: block; }
+    #pie-logo { height: 116px; }
+    #pie-logo .aglab-cut-art img { width: auto; }
+    /* AgLab papercut sticker (same in escenas 5, 6, 7) */
+    .aglab-cut { position: relative; transform: rotate(-1deg); filter: drop-shadow(0 6px 10px rgba(0, 0, 0, .25)); }
+    .aglab-cut-art { position: relative; width: 100%; height: 100%;
+      filter: drop-shadow(5px 0 0 #FFFFFF) drop-shadow(-5px 1px 0 #FFFFFF) drop-shadow(1px 6px 0 #FFFFFF) drop-shadow(-1px -5px 0 #FFFFFF) drop-shadow(1px -1px 0 #FFFFFF); }
+    .aglab-cut-art img { display: block; width: 100%; height: 100%; object-fit: contain; }
+    .aglab-cut-tex { position: absolute; inset: 0; background: url(assets/aglab-fiber.png) 0 0 / 256px 256px; mix-blend-mode: multiply; opacity: .18; pointer-events: none;
+      -webkit-mask: url(assets/aglab.png) center / contain no-repeat; mask: url(assets/aglab.png) center / contain no-repeat; }
   </style>
   <div id="pie" data-composition-id="pie" data-width="1080" data-height="1920">
-    <div id="pie-strip" class="ppr"></div>
-    <div id="pie-band"></div>
-    <div id="pie-logo-wrap"><img id="pie-logo" src="assets/aglab.png" crossorigin="anonymous" alt="AgLab Laboratorio Agronómico"></div>
+    <div id="pie-logo-wrap" data-hf-group="Pie AgLab"><div id="pie-logo" class="aglab-cut"><div class="aglab-cut-art"><img src="assets/aglab.png" crossorigin="anonymous" alt="AgLab Laboratorio Agronómico"><div class="aglab-cut-tex"></div></div></div></div>
   </div>
   <script>
     (() => {
