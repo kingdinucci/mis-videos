@@ -1,0 +1,323 @@
+<template>
+<style>
+#muestra{position:absolute;inset:0;overflow:hidden;background:var(--color-ground);}
+#muestra svg{position:absolute;left:0;top:0;width:1080px;height:1920px;overflow:visible;}
+#muestra-pique{position:absolute;left:533px;top:400px;width:394px;height:600px;opacity:0;filter:drop-shadow(7px 10px 2px rgba(0,8,6,.45));}
+#muestra-pique img,#muestra-pique svg.muestra-rig{position:absolute;left:0;top:0;width:394px;height:600px;display:block;}
+#muestra-pcap{transform-origin:57% 26%;}
+.muestra-shadow{position:absolute;filter:drop-shadow(7px 9px 2px rgba(0,8,6,.42));}
+.muestra-paper{background:var(--card);color:var(--color-ink);font-family:"Poppins",sans-serif;}
+#muestra-title{left:80px;top:244px;width:860px;opacity:0;}
+#muestra-title .muestra-paper{height:118px;display:flex;align-items:center;justify-content:center;transform:rotate(-1.2deg);}
+#muestra-title-text{font-size:58px;white-space:nowrap;}
+#muestra-title-text b{color:var(--color-accent);font-weight:800;}
+#muestra-count{left:668px;top:1032px;width:268px;opacity:0;}
+#muestra-count .muestra-paper{height:148px;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:0;transform:rotate(1.5deg);}
+#muestra-count-label{font-weight:400;font-size:36px;line-height:1;letter-spacing:.06em;color:var(--color-muted);}
+#muestra-count-num{font-weight:800;font-size:84px;line-height:1;font-variant-numeric:tabular-nums;}
+#muestra-count-num small{font-size:42px;color:var(--color-accent);font-weight:800;}
+#muestra-cm{left:196px;top:1128px;width:176px;opacity:0;}
+#muestra-cm .muestra-paper{height:70px;display:flex;align-items:center;justify-content:center;font-size:40px;font-weight:400;transform:rotate(-2deg);}
+#muestra-footer{position:absolute;left:0;top:1560px;width:1080px;height:360px;}
+#muestra-footer svg{width:1080px;height:360px;}
+#muestra-footer-logo{position:absolute;left:361px;top:72px;width:358px;height:240px;object-fit:contain;filter:drop-shadow(6px 9px 2px rgba(0,8,6,.45));}
+#muestra-fiber{mix-blend-mode:multiply;opacity:.16;pointer-events:none;}
+</style>
+<div id="muestra" data-composition-id="muestra" data-width="1080" data-height="1920">
+  <svg id="muestra-back" viewBox="0 0 1080 1920" xmlns="http://www.w3.org/2000/svg">
+    <defs>
+      <filter id="muestra-sh" x="-20%" y="-20%" width="140%" height="140%"><feDropShadow dx="6" dy="8" stdDeviation="1.6" flood-color="#00100c" flood-opacity=".45"/></filter>
+      <filter id="muestra-shs" x="-20%" y="-20%" width="140%" height="140%"><feDropShadow dx="3" dy="5" stdDeviation="1.2" flood-color="#00100c" flood-opacity=".38"/></filter>
+    </defs>
+    <rect x="-20" y="-20" width="1120" height="1960" fill="#041E18"/>
+    <g id="muestra-world" transform="translate(0 180)">
+    <g id="muestra-clouds"></g>
+    <g id="muestra-hillfar"></g>
+    <g id="muestra-hillnear"></g>
+    <g id="muestra-soil"></g>
+    <g id="muestra-hole"><rect id="muestra-hole-r" x="467" y="806" width="26" height="0" fill="#2E1F12"/></g>
+    <g id="muestra-ruler" filter="url(#muestra-shs)"></g>
+    <g id="muestra-adv" data-hf-group="Asesor">
+      <g id="muestra-legs"><g id="muestra-legl"></g><g id="muestra-legr"></g></g>
+      <g id="muestra-torso" filter="url(#muestra-sh)"></g>
+    </g>
+    <g id="muestra-auger" filter="url(#muestra-sh)" data-hf-group="Barreno"></g>
+    <g id="muestra-arms" filter="url(#muestra-sh)">
+      <path id="muestra-sleevel" fill="#4E5652"/><path id="muestra-sleever" fill="#5C6561"/>
+      <g id="muestra-handl"></g><g id="muestra-handr"></g>
+    </g>
+    <g id="muestra-bag" data-hf-group="Bolsita">
+      <g id="muestra-bagback"></g>
+      <g id="muestra-mound"></g>
+      <g id="muestra-cores"></g>
+      <g id="muestra-bagfront" filter="url(#muestra-sh)"></g>
+      <g id="muestra-flap" filter="url(#muestra-shs)"></g>
+    </g>
+    </g>
+  </svg>
+  <div id="muestra-cm" class="muestra-shadow"><div class="muestra-paper" id="muestra-cm-paper">20 cm</div></div>
+  <div id="muestra-count" class="muestra-shadow"><div class="muestra-paper" id="muestra-count-paper"><div id="muestra-count-label">PIQUES</div><div id="muestra-count-num" data-fit-text="12/12"><span id="muestra-count-n">1</span><small>/12</small></div></div></div>
+  <div id="muestra-pique" data-hf-group="Pique">
+    <img id="muestra-pbody" src="assets/pique3-body.png" crossorigin="anonymous" alt="Pique">
+    <img id="muestra-pcap" src="assets/pique3-cap.png" crossorigin="anonymous" alt="">
+    <svg class="muestra-rig" id="muestra-rig" viewBox="0 0 1051 1600" xmlns="http://www.w3.org/2000/svg">
+      <defs><filter id="muestra-sha" x="-30%" y="-30%" width="160%" height="160%"><feDropShadow dx="8" dy="10" stdDeviation="3" flood-color="#2a1808" flood-opacity=".4"/></filter></defs>
+      <g id="muestra-lidl"><path d="M246 735 L430 709 L430 772 C 402 834, 290 838, 248 782 Z" fill="#D7955C"/><path d="M262 786 C 300 816, 382 812, 420 770" stroke="#3A2216" stroke-width="8" fill="none" stroke-linecap="round"/></g>
+      <g id="muestra-lidr"><path d="M540 699 L736 668 L736 736 C 712 802, 590 806, 546 752 Z" fill="#D9985F"/><path d="M556 756 C 600 790, 690 788, 724 736" stroke="#3A2216" stroke-width="8" fill="none" stroke-linecap="round"/></g>
+      <g id="muestra-parm" filter="url(#muestra-sha)"><path id="muestra-pupper" fill="#9C5C2C"/><path id="muestra-plower" fill="#A4632F"/><g id="muestra-phand"></g></g>
+    </svg>
+  </div>
+  <div id="muestra-title" class="muestra-shadow"><div class="muestra-paper" id="muestra-title-paper"><div id="muestra-title-text" class="title-x" data-fit="0.9">12 PIQUES <b>·</b> 0-20 CM</div></div></div>
+  <div id="muestra-footer" data-hf-group="Pie de reel">
+    <svg id="muestra-footer-paper" viewBox="0 0 1080 360" xmlns="http://www.w3.org/2000/svg">
+      <defs><filter id="muestra-shft" x="-10%" y="-30%" width="120%" height="160%"><feDropShadow dx="0" dy="-6" stdDeviation="3" flood-color="#00100c" flood-opacity=".45"/></filter></defs>
+      <g filter="url(#muestra-shft)"><path id="muestra-footer-green" fill="#208471"/></g>
+      <g filter="url(#muestra-shft)"><path id="muestra-footer-cream" fill="#F4EBD6"/></g>
+    </svg>
+    <img id="muestra-footer-logo" src="assets/experta-logo.png" crossorigin="anonymous" alt="Experta Tecnología AGD">
+  </div>
+  <svg id="muestra-fiber" viewBox="0 0 1080 1920" xmlns="http://www.w3.org/2000/svg">
+    <filter id="muestra-fib"><feTurbulence type="fractalNoise" baseFrequency="0.9 0.18" numOctaves="3" seed="7"/><feColorMatrix values="0 0 0 0 0.35  0 0 0 0 0.22  0 0 0 0 0.1  0 0 0 1.6 -0.55"/></filter>
+    <rect width="1080" height="1920" filter="url(#muestra-fib)"/>
+  </svg>
+</div>
+<script>
+(() => {
+  const DUR = 8;
+  const NS = "http://www.w3.org/2000/svg";
+  const $ = (s) => document.querySelector(s);
+  function mulberry32(a){return function(){a|=0;a=a+0x6D2B79F5|0;let t=Math.imul(a^a>>>15,1|a);t=t+Math.imul(t^t>>>7,61|t)^t;return((t^t>>>14)>>>0)/4294967296;};}
+  const R = mulberry32(20250520);
+  function rough(pts, amp, n, rnd){
+    rnd = rnd || R; n = n || 4; let d = "";
+    for (let i = 0; i < pts.length; i++){
+      const a = pts[i], b = pts[(i+1)%pts.length];
+      const dx = b[0]-a[0], dy = b[1]-a[1], L = Math.hypot(dx,dy)||1, nx = -dy/L, ny = dx/L;
+      for (let k = 0; k < n; k++){
+        const p = k/n, j = k === 0 ? (rnd()-.5)*amp*0.6 : (rnd()-.5)*2*amp;
+        d += (i===0&&k===0?"M":"L")+(a[0]+dx*p+nx*j).toFixed(1)+" "+(a[1]+dy*p+ny*j).toFixed(1)+" ";
+      }
+    }
+    return d+"Z";
+  }
+  function el(parent, tag, attrs){const e=document.createElementNS(NS,tag);for(const k in attrs)e.setAttribute(k,attrs[k]);parent.appendChild(e);return e;}
+  function perim(p){let s=0;for(let i=0;i<p.length;i++){const a=p[i],b=p[(i+1)%p.length];s+=Math.hypot(b[0]-a[0],b[1]-a[1]);}return s/p.length;}
+  function poly(parent, pts, fill, amp, n, extra){return el(parent,"path",Object.assign({d:rough(pts,amp==null?5:amp,n||Math.max(3,Math.round(perim(pts)/60))),fill},extra||{}));}
+  function ellipse(cx,cy,rx,ry,k){const p=[];for(let i=0;i<(k||10);i++){const a=i/(k||10)*Math.PI*2;p.push([cx+Math.cos(a)*rx,cy+Math.sin(a)*ry]);}return p;}
+
+  // ---------- night sky: tissue clouds and two hill layers (parallax) ----------
+  const clouds = $("#muestra-clouds");
+  [[800,120,170,46],[260,520,120,34],[930,470,96,28]].forEach(([x,y,rx,ry],i)=>{
+    const g = el(clouds,"g",{id:"muestra-cloud-"+i,filter:"url(#muestra-shs)"});
+    poly(g, ellipse(x,y,rx,ry,14),"#22BC9F",7,2,{"fill-opacity":".16"});
+    poly(g, ellipse(x-rx*.35,y-ry*.55,rx*.5,ry*.8,10),"#22BC9F",6,2,{"fill-opacity":".14"});
+    poly(g, ellipse(x+rx*.3,y-ry*.4,rx*.45,ry*.7,10),"#1BAE70",6,2,{"fill-opacity":".12"});
+  });
+  const hillFar = $("#muestra-hillfar"), hillNear = $("#muestra-hillnear");
+  poly(el(hillFar,"g",{filter:"url(#muestra-shs)"}),[[-80,812],[-80,690],[140,640],[360,676],[600,620],[860,664],[1180,630],[1180,812]],"#0D3A2F",6,10);
+  poly(el(hillNear,"g",{filter:"url(#muestra-sh)"}),[[-80,812],[-80,740],[220,716],[470,752],[720,706],[960,742],[1180,720],[1180,812]],"#14604F",5,10);
+
+  // ---------- soil cross-section ----------
+  const soil = $("#muestra-soil");
+  poly(el(soil,"g",{filter:"url(#muestra-sh)"}),[[-30,1286],[1110,1292],[1110,1950],[-30,1950]],"#7A5636",9,30);
+  poly(el(soil,"g",{filter:"url(#muestra-sh)"}),[[-30,976],[1110,982],[1110,1300],[-30,1296]],"#A0764B",8,30);
+  poly(el(soil,"g",{filter:"url(#muestra-sh)"}),[[-30,812],[1110,812],[1110,986],[-30,988]],"#6B4A2E",7,30);
+  const stones = el(soil,"g",{filter:"url(#muestra-shs)"});
+  [[120,1080,26,16],[300,1180,18,12],[640,1120,30,18],[900,1050,20,13],[980,1220,26,15],[180,1380,34,20],[560,1450,24,15],[860,1400,40,22],[400,1560,28,17],[120,1700,22,14],[760,1640,30,18],[960,1780,24,15],[300,1820,36,20],[620,1860,26,15]].forEach(([x,y,rx,ry],i)=>{
+    poly(stones, ellipse(x,y,rx,ry,9), i%3===0?"#CDBB9C":(i%3===1?"#8E7A62":"#B59A78"),3,2);
+  });
+  const roots = el(soil,"g",{});
+  [[90,830,70,920,110,960],[620,830,600,890,640,950],[880,830,910,900,870,945],[330,830,350,870,320,905]].forEach(([x0,y0,x1,y1,x2,y2])=>{
+    el(roots,"path",{d:`M${x0} ${y0} Q${x1} ${y1} ${x2} ${y2}`,stroke:"#9C7652","stroke-width":5,fill:"none","stroke-linecap":"round"});
+  });
+  const turf = el(soil,"g",{filter:"url(#muestra-sh)"});
+  poly(turf,[[-30,800],[1110,800],[1110,830],[-30,832]],"#6FA84A",4,30);
+  for (let x = -20; x < 1100; x += 22 + R()*10){
+    const h = 12 + R()*20, w = 8 + R()*6;
+    el(turf,"path",{d:`M${x} 804 L${x+w*.5+(R()-.5)*6} ${804-h} L${x+w} 804 Z`,fill:R()>.5?"#6FA84A":"#5E9940"});
+  }
+
+  // ---------- ruler 0-20 cm (8 px per cm) ----------
+  const ruler = $("#muestra-ruler");
+  poly(ruler,[[392,818],[430,818],[430,1004],[392,1004]],"#FBF5E6",3,3);
+  for (let c = 0; c <= 20; c += 2){ const y = 822 + c*8, long = c % 10 === 0; el(ruler,"rect",{x:392,y:y-1.5,width:long?30:16,height:3,fill:"#4E5652"}); }
+  el(ruler,"path",{id:"muestra-mark",d:rough([[384,978],[540,978],[540,985],[384,985]],1.5,4),fill:"#1BAE70"});
+
+  // ---------- advisor (waist down + arms) ----------
+  const lg1 = el($("#muestra-legl"),"g",{filter:"url(#muestra-sh)"});
+  poly(lg1,[[118,516],[196,516],[192,782],[124,782]],"#9A8260",4,4);
+  poly(lg1,[[108,768],[204,766],[246,792],[250,824],[106,824]],"#4A321E",4,3);
+  poly(lg1,[[108,814],[250,814],[250,826],[106,826]],"#2C1C10",2,3);
+  const lg2 = el($("#muestra-legr"),"g",{filter:"url(#muestra-sh)"});
+  poly(lg2,[[228,516],[304,516],[300,782],[232,782]],"#8A7354",4,4);
+  poly(lg2,[[216,768],[310,766],[352,792],[356,824],[214,824]],"#563A22",4,3);
+  poly(lg2,[[214,814],[356,814],[356,826],[214,826]],"#2C1C10",2,3);
+  const torso = $("#muestra-torso");
+  poly(torso,[[66,494],[388,494],[388,532],[66,532]],"#3A2A1C",3,6);
+  poly(torso,[[56,-320],[384,-320],[396,512],[252,530],[58,518]],"#208471",6,10);
+  el(torso,"path",{d:"M226 -320 L229 524",stroke:"#14604F","stroke-width":6,fill:"none"});
+  poly(torso,[[258,452],[356,448],[358,500],[260,504]],"#1A7363",3,3);
+  const patch = el(torso,"g",{id:"muestra-leafpatch"});
+  poly(patch, ellipse(306,402,40,38,12),"#FBF5E6",3,2);
+  el(patch,"path",{d:"M290 424 C 284 396, 300 378, 326 372 C 330 398, 316 420, 290 424 Z",fill:"#1BAE70"});
+  el(patch,"path",{d:"M288 428 C 298 410, 308 396, 322 380",stroke:"#0E6B4A","stroke-width":3,fill:"none"});
+
+  // ---------- auger ----------
+  const aug = $("#muestra-auger");
+  poly(aug,[[410,410],[550,410],[550,432],[410,432]],"#7E8686",2,4);
+  poly(aug,[[471,428],[489,428],[489,712],[471,712]],"#AEB4B3",2,5);
+  poly(aug,[[464,704],[496,704],[496,806],[464,806]],"#959C9B",2,4);
+  for (let y = 712; y < 804; y += 16) el(aug,"path",{d:`M464 ${y+10} L496 ${y}`,stroke:"#6B7271","stroke-width":5});
+  el(aug,"path",{d:"M464 805 L496 805 L480 824 Z",fill:"#6B7271"});
+  el(aug,"rect",{x:475,y:432,width:4,height:270,fill:"#D5DADA"});
+  function hand(g){ poly(g, ellipse(0,0,25,22,10),"#C98D63",2,2); poly(g, ellipse(-14,-12,10,8,7),"#B87C55",1.5,2); }
+  hand($("#muestra-handl")); hand($("#muestra-handr"));
+
+  // ---------- open bag ----------
+  const bb = $("#muestra-bagback");
+  poly(bb,[[642,624],[858,618],[856,708],[644,708]],"#B47640",4,4);
+  poly(bb,[[652,640],[848,636],[846,708],[654,708]],"#8C5A30",3,4);
+  poly($("#muestra-mound"),[[650,712],[690,670],[742,652],[800,660],[850,712]],"#5A3D24",5,3);
+  const bf = $("#muestra-bagfront");
+  poly(bf,[[634,662],[866,656],[872,802],[862,826],[640,826],[628,802]],"#D7975D",5,6);
+  el(bf,"path",{d:"M650 700 L700 690 M800 760 L850 740 M660 790 L720 805",stroke:"#B97742","stroke-width":4,fill:"none","stroke-linecap":"round"});
+  poly(bf,[[668,736],[832,732],[834,786],[670,790]],"#F4E8D2",3,4);
+  el(bf,"path",{d:"M688 778 C 684 756, 698 744, 716 740 C 718 760, 706 774, 688 778 Z",fill:"#1A8A7A"});
+  el(bf,"path",{d:"M694 780 C 694 762, 682 752, 670 750 C 670 766, 680 778, 694 780 Z",fill:"#1A8A7A"});
+  for (let i = 0; i < 9; i++) el(bf,"rect",{x:748+i*9,y:746,width:i%3===0?5:3,height:32,fill:"#5A3420"});
+  const flapP = poly($("#muestra-flap"),[[630,660],[870,654],[870,712],[630,716]],"#C98A50",4,5);
+
+  // ---------- soil cores ----------
+  const coresG = $("#muestra-cores"), cores = [];
+  for (let i = 0; i < 12; i++){
+    const g = el(coresG,"g",{id:"muestra-core-"+i,filter:"url(#muestra-shs)",opacity:0});
+    poly(g,[[-15,-36],[15,-36],[15,36],[-15,36]],i%2?"#6B4A2E":"#634329",2.5,3);
+    poly(g,[[-15,-36],[15,-36],[15,-26],[-15,-26]],"#6FA84A",2,3);
+    el(g,"rect",{x:-15,y:10,width:30,height:4,fill:"#8A6644"});
+    poly(g, ellipse(-4,-6,4,3,6),"#A0764B",1,1);
+    cores.push(g);
+  }
+
+  // ---------- reel footer: torn cream paper over a green strip ----------
+  function tornTop(y0, amp, seed){
+    const r = mulberry32(seed); const pts = [[-20, 380]];
+    for (let x = -20; x <= 1100; x += 36) pts.push([x, y0 + (r()-.5)*amp]);
+    pts.push([1100, 380]); return rough(pts, 1.5, 1, r);
+  }
+  $("#muestra-footer-green").setAttribute("d", tornTop(14, 14, 41));
+  $("#muestra-footer-cream").setAttribute("d", tornTop(34, 12, 77));
+
+  // ---------- timing ----------
+  function kf(t, keys){
+    if (t <= keys[0][0]) return keys[0][1];
+    for (let i = 1; i < keys.length; i++){ if (t <= keys[i][0]) return motion.tween(t, keys[i-1][0], keys[i][0]-keys[i-1][0], keys[i-1][1], keys[i][1], keys[i][2]||"inOut"); }
+    return keys[keys.length-1][1];
+  }
+  const ease = (p) => p < .5 ? 2*p*p : 1 - Math.pow(-2*p+2, 2)/2;
+  const L0 = 2.1, STEP = 0.22, FLY = 0.62;
+  const launch = (i) => L0 + STEP*i, land = (i) => launch(i) + FLY;
+  const T_FOLD = 5.15, T_BIRTH = 5.55;
+  const countN = $("#muestra-count-n");
+  const adv = $("#muestra-adv"), legs = $("#muestra-legs"), torsoG = $("#muestra-torso");
+  const handl = $("#muestra-handl"), handr = $("#muestra-handr"), slvl = $("#muestra-sleevel"), slvr = $("#muestra-sleever");
+  const holeR = $("#muestra-hole-r"), bag = $("#muestra-bag");
+  const cloudsG = $("#muestra-clouds");
+  const lidl = $("#muestra-lidl"), lidr = $("#muestra-lidr"), pcap = $("#muestra-pcap");
+  const pup = $("#muestra-pupper"), plo = $("#muestra-plower"), phand = $("#muestra-phand");
+  poly(phand, ellipse(0,0,36,44,12), "#9C5C2C", 3, 2); poly(phand, ellipse(26,-22,13,20,8), "#8E5226", 2, 2);
+
+  function sleeve(path, S, H, w1, w2, seed){
+    const dx = H[0]-S[0], dy = H[1]-S[1], L = Math.hypot(dx,dy)||1, nx = -dy/L, ny = dx/L;
+    const pts = [[S[0]+nx*w1,S[1]+ny*w1],[H[0]+nx*w2,H[1]+ny*w2],[H[0]-nx*w2,H[1]-ny*w2],[S[0]-nx*w1,S[1]-ny*w1]];
+    path.setAttribute("d", rough(pts, 3, 4, mulberry32(seed)));
+  }
+  // Pique's free arm: two-bone reach from the shoulder (image px of the cut-out)
+  const SH = [150, 868], LA = 250, LB = 240;
+  const REST = { x: 62, y: 1252 }, BRIM = { x: 176, y: 404 };
+  const HANDK = [{ t: 0, ...REST }, { t: 6.45, ...REST }, { t: 6.95, ...BRIM }, { t: 7.15, x: 178, y: 398 }, { t: 7.65, ...REST }, { t: 8, ...REST }];
+  const CAPK = [{ t: 0, r: 0, y: 0 }, { t: 6.9, r: 0, y: 0 }, { t: 7.12, r: -2.6, y: -9 }, { t: 7.4, r: -1.4, y: -3 }, { t: 8, r: -1.4, y: -3 }];
+  function reach(T){
+    const dx = T.x - SH[0], dy = T.y - SH[1], d = Math.min(Math.hypot(dx,dy), LA+LB-1), base = Math.atan2(dy, dx);
+    const c = Math.max(-1, Math.min(1, (LA*LA + d*d - LB*LB)/(2*LA*d))), al = Math.acos(c);
+    const e1 = [SH[0]+LA*Math.cos(base+al), SH[1]+LA*Math.sin(base+al)], e2 = [SH[0]+LA*Math.cos(base-al), SH[1]+LA*Math.sin(base-al)];
+    const E = e1[0] < e2[0] ? e1 : e2;
+    const H = [SH[0]+Math.cos(base)*d, SH[1]+Math.sin(base)*d];
+    return { E, H };
+  }
+
+  const tl = gsap.timeline({ paused: true });
+  motion.drive(tl, DUR, (t) => {
+    // parallax: clouds and hills drift at different rates
+    cloudsG.setAttribute("transform", `translate(${motion.tween(t,0,DUR,0,-60,"soft")} 0)`);
+    hillFar.setAttribute("transform", `translate(${motion.tween(t,0,DUR,0,-22,"soft")} 0)`);
+    hillNear.setAttribute("transform", `translate(${motion.tween(t,0,DUR,0,-38,"soft")} 0)`);
+
+    // advisor: slides in, drives the auger in three pushes, lifts it, leaves
+    const ax = kf(t, [[0,-300],[0.75,0,"out"],[4.8,0],[5.6,-640,"in"]]);
+    const d = kf(t, [[0.6,0],[0.95,55],[1.05,55],[1.4,110],[1.5,110],[1.85,160],[2.0,160],[2.4,0]]);
+    const moving = (t < 0.75) || (t > 4.8 && t < 5.6);
+    const sw = moving ? Math.sin(t*Math.PI*3.2)*6 : 0;
+    const ty = d*0.42;
+    adv.setAttribute("transform",`translate(${ax} 0)`);
+    legs.setAttribute("transform",`translate(0 822) scale(1 ${(302-ty)/302}) translate(0 -822)`);
+    $("#muestra-legl").setAttribute("transform",`rotate(${sw} 157 516)`);
+    $("#muestra-legr").setAttribute("transform",`rotate(${-sw} 266 516)`);
+    torsoG.setAttribute("transform",`translate(0 ${ty})`);
+    $("#muestra-auger").setAttribute("transform",`translate(${ax} ${d})`);
+    const hy = 421 + d;
+    const HL = [440 + ax, hy], HR = [525 + ax, hy];
+    sleeve(slvl, [112+ax, 336+ty], HL, 26, 18, 11); sleeve(slvr, [334+ax, 340+ty], HR, 24, 17, 12);
+    handl.setAttribute("transform",`translate(${HL[0]} ${HL[1]})`);
+    handr.setAttribute("transform",`translate(${HR[0]} ${HR[1]}) scale(-1 1)`);
+    holeR.setAttribute("height", t < 0.6 ? 0 : Math.max(d, t >= 1.85 ? 160 : (t >= 1.4 ? 110 : (t >= 0.95 ? 55 : d))) + 10);
+
+    // cores: lift out of the hole, glide low, drop straight into the bag
+    let landed = 0;
+    cores.forEach((g,i)=>{
+      const a = launch(i), b = land(i);
+      if (t < a || t >= b + 0.05){ g.setAttribute("opacity", 0); }
+      else {
+        const p = Math.min(1, (t - a)/FLY);
+        const tx = 750 + ((i*37)%5 - 2)*18;
+        const x = 480 + (tx - 480)*ease(Math.min(1, p/0.85));
+        const y = p < 0.42 ? motion.tween(p,0,0.42,808,640,"out") : motion.tween(p,0.42,0.58,640,738,"in");
+        g.setAttribute("opacity", Math.min(1, p/0.32));
+        g.setAttribute("transform",`translate(${x} ${y}) rotate(${(i%2?1:-1)*6*p})`);
+      }
+      if (t >= b) landed++;
+    });
+    $("#muestra-mound").setAttribute("transform",`translate(0 ${60 - landed*4.6})`);
+    // flap folds shut, smooth
+    if (t < T_FOLD){ $("#muestra-flap").setAttribute("opacity",0); }
+    else {
+      const fs = kf(t, [[T_FOLD,-1],[T_FOLD+0.45,1]]);
+      $("#muestra-flap").setAttribute("opacity",1);
+      $("#muestra-flap").setAttribute("transform",`translate(0 658) scale(1 ${fs}) translate(0 -658)`);
+      flapP.setAttribute("fill", fs < 0 ? "#A86A35" : "#C98A50");
+    }
+    bag.setAttribute("opacity", kf(t, [[T_BIRTH,1],[T_BIRTH+0.5,0]]));
+    countN.textContent = String(Math.max(1, landed));
+
+    // Pique: eyes open calmly, the free hand nudges the cap, the other stays on the hip
+    const lid = kf(t, [[6.1,1],[6.65,0,"soft"]]);
+    lidl.setAttribute("transform",`translate(0 718) scale(1 ${Math.max(0.001,lid)}) translate(0 -718)`);
+    lidr.setAttribute("transform",`translate(0 688) scale(1 ${Math.max(0.001,lid)}) translate(0 -688)`);
+    lidl.setAttribute("opacity", lid > 0.02 ? 1 : 0); lidr.setAttribute("opacity", lid > 0.02 ? 1 : 0);
+    const hk = motion.path(t, HANDK), { E, H } = reach(hk);
+    sleeve(pup, SH, E, 24, 22, 31); sleeve(plo, E, H, 22, 19, 32);
+    const ang = Math.atan2(H[1]-E[1], H[0]-E[0]) * 180/Math.PI - 90;
+    phand.setAttribute("transform",`translate(${H[0]} ${H[1]}) rotate(${ang})`);
+    const ck = motion.path(t, CAPK);
+    pcap.style.transform = `translateY(${ck.y*0.375}px) rotate(${ck.r}deg)`;
+  });
+
+  // cards, Pique and footer (GSAP, slow and clean)
+  tl.fromTo("#muestra-cm", { x: -30, opacity: 0 }, { x: 0, opacity: 1, duration: 0.6, ease: "power2.out", id: "muestra-cm-in" }, 1.85);
+  tl.fromTo("#muestra-title", { y: -50, opacity: 0 }, { y: 0, opacity: 1, duration: 0.8, ease: "power2.out", id: "muestra-title-in" }, 1.9);
+  tl.fromTo("#muestra-count", { y: 24, opacity: 0 }, { y: 0, opacity: 1, duration: 0.5, ease: "power2.out", id: "muestra-count-in" }, 2.35);
+  tl.fromTo("#muestra-pique", { y: 24, opacity: 0 }, { y: 0, opacity: 1, duration: 0.7, ease: "power2.out", id: "muestra-pique-in" }, T_BIRTH);
+  tl.fromTo("#muestra-footer", { y: 380 }, { y: 0, duration: 0.95, ease: "power2.out", id: "muestra-footer-in" }, T_BIRTH);
+  window.__timelines["muestra"] = tl;
+})();
+</script>
+</template>

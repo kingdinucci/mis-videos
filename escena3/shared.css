@@ -1,0 +1,10 @@
+:root{
+  --color-ground:#041E18; --color-ink:#041E18; --color-muted:#4E5652; --color-accent:#208471;
+  --soil-a:#6B4A2E; --soil-b:#A0764B; --crop:#6FA84A; --exp-2:#1BAE70; --exp-3:#22BC9F;
+  --card:#FBF5E6;
+}
+html,body{margin:0;width:1080px;height:1920px;background:var(--color-ground);}
+.safe{position:absolute;inset:230px 130px 384px 65px;}
+.paper-card{position:absolute;background:var(--card);color:var(--color-ink);font-family:"Poppins",sans-serif;filter:drop-shadow(7px 9px 2px rgba(40,24,10,.38));}
+.title-x{font-weight:800;text-transform:uppercase;letter-spacing:-0.01em;line-height:1.05;}
+.text-r{font-weight:400;}
