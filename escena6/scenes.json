@@ -1,0 +1,33 @@
+{"v": 1, "width": 1080, "height": 1920, "background": "#F4F6F4",
+ "plan": "mood: illustrated · Cut paper (marca Experta: cartulina blanca, verde noche #041E18 y verdes Experta, Poppins; papercut adulto, movimientos lentos con ease suave, sin rebotes)\nno component fits: plano de tomas cronometrado por el brief\nstyleframe 0.00s: cartel 06 colgando arriba, bidón a la izquierda, gradilla al centro, Pique nuevo (gorra Experta, mano en la cintura) a la derecha mirando la boquilla; pie de papel con logo AgLab abajo\nstyleframe 1.30s: gota azul de papel calco a mitad de caída, Pique la sigue con los ojos\nstyleframe 4.30s: cartel 07, gradilla sobre el agitador vibrando parejo, Pique asiente con aprobación\nstyleframe 5.70s: embudo con filtro plegado, gota cayendo en el tubo de líquido claro\nstyleframe 7.95s: puerta SALA DE MEDICIÓN abierta despacio, luz verde agua, Pique entrando caminando\nTercio inferior libre para subtítulos; pie AgLab fijo en la franja inferior.",
+ "scenes": [
+  {"id": "gota", "name": "La gota", "dur": 2.4, "desc": "El dosificador suelta una gota azul que cae en cámara lenta y salpica en el tubo."},
+  {"id": "agita", "name": "A agitar", "dur": 2.5, "desc": "La gradilla sube al agitador y vibra pareja; Pique observa y aprueba."},
+  {"id": "filtro", "name": "Filtrado y puerta", "dur": 3.1, "desc": "El embudo gotea un líquido claro en el tubo; la puerta de la sala de medición se abre lenta y Pique entra caminando."}
+ ],
+ "layers": [
+  {"id": "pique", "from": "gota", "to": "filtro", "z": 10},
+  {"id": "cartel", "from": "gota", "to": "filtro", "z": 20},
+  {"id": "pie", "from": "gota", "to": "filtro", "z": 30}
+ ],
+ "audio": [
+  {"id": "sfx-pump", "src": "assets/sfx/click/tonal-click-04.flac", "start": 0.195, "duration": 0.3, "volume": 0.042, "sound": "sfx"},
+  {"id": "sfx-drop", "src": "assets/sfx/popup/drip-drop.flac", "start": 0.675, "volume": 0.036, "sound": "sfx"},
+  {"id": "sfx-splash", "src": "assets/sfx/transition/liquid-transition-fast-03.flac", "start": 1.7, "duration": 0.7, "volume": 0.089, "sound": "sfx"},
+  {"id": "sfx-flip", "src": "assets/sfx/foley/paper-turn-04.flac", "start": 2.03, "volume": 0.048, "sound": "sfx"},
+  {"id": "sfx-slide", "src": "assets/sfx/foley/slide.flac", "start": 2.625, "volume": 0.079, "sound": "sfx"},
+  {"id": "sfx-knob", "src": "assets/sfx/click/tonal-click-04.flac", "start": 3.225, "duration": 0.25, "volume": 0.035, "sound": "sfx"},
+  {"id": "sfx-rack-set", "src": "assets/sfx/foley/tap-soft.flac", "start": 3.49, "volume": 0.068, "sound": "sfx"},
+  {"id": "sfx-shake-1", "src": "assets/sfx/tiles/tiled-shaker.flac", "start": 3.532, "duration": 0.6, "volume": 0.07, "sound": "sfx"},
+  {"id": "sfx-slosh", "src": "assets/sfx/foley/water-bubbles-02.flac", "start": 3.6, "duration": 1.3, "volume": 0.052, "sound": "sfx"},
+  {"id": "sfx-shake-2", "src": "assets/sfx/tiles/tiled-shaker.flac", "start": 4.132, "duration": 0.6, "volume": 0.08, "sound": "sfx"},
+  {"id": "sfx-swap", "src": "assets/sfx/foley/rustle-whoosh.flac", "start": 4.877, "volume": 0.06, "sound": "sfx"},
+  {"id": "sfx-drip-1", "src": "assets/sfx/popup/drip-plink.flac", "start": 5.667, "volume": 0.047, "sound": "sfx"},
+  {"id": "sfx-drip-2", "src": "assets/sfx/popup/drip-drop.flac", "start": 6.225, "volume": 0.046, "sound": "sfx"},
+  {"id": "sfx-door-in", "src": "assets/sfx/foley/paper-flap-02.flac", "start": 6.643, "duration": 0.8, "volume": 0.049, "sound": "sfx"},
+  {"id": "sfx-door-creak", "src": "assets/sfx/foley/stretched-leather-01.flac", "start": 7.0, "duration": 0.98, "volume": 0.078, "sound": "sfx"},
+  {"id": "sfx-light", "src": "assets/sfx/whoosh/airy-whoosh-04.flac", "start": 7.027, "duration": 0.95, "volume": 0.043, "sound": "sfx"},
+  {"id": "sfx-step-1", "src": "assets/sfx/foley/tap-soft.flac", "start": 7.28, "volume": 0.036, "sound": "sfx"},
+  {"id": "sfx-step-2", "src": "assets/sfx/foley/tap-soft.flac", "start": 7.72, "volume": 0.032, "sound": "sfx"}
+ ],
+ "fonts": ["fonts/poppins.css"], "scripts": ["paper.js"]}

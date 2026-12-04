@@ -1,0 +1,50 @@
+<template>
+  <style>
+    #tarjetas { position: absolute; inset: 0; pointer-events: none; }
+    .tarjetas-card { position: absolute; left: 65px; top: 236px; width: 885px; height: 300px; }
+    .tarjetas-card > i { position: absolute; inset: 0; background-color: #FFFFFF; border-radius: 8px; }
+    .tarjetas-in { position: absolute; inset: 0; padding: 0 44px; display: flex; align-items: center; gap: 36px; }
+    .tarjetas-num { flex: 0 0 auto; font: 800 150px/1 "Poppins", sans-serif; letter-spacing: -0.04em; color: #208471; }
+    .tarjetas-bar { flex: 0 0 auto; width: 6px; height: 196px; border-radius: 3px; background: #1BAE70; }
+    .tarjetas-txt { display: flex; flex-direction: column; gap: 10px; }
+    .tarjetas-title { font: 700 68px/1.08 "Poppins", sans-serif; letter-spacing: -0.02em; color: #041E18; }
+    .tarjetas-sub { font: 500 40px/1.2 "Poppins", sans-serif; color: #4E5652; }
+  </style>
+  <div id="tarjetas" data-composition-id="tarjetas" data-width="1080" data-height="1920">
+    <div id="tarjetas-c1" class="tarjetas-card" data-hf-group="Tarjeta 08 ICPE" data-anima-procedural>
+      <i class="ppr cut-l"></i>
+      <div class="tarjetas-in"><div class="tarjetas-num">08</div><div class="tarjetas-bar"></div>
+        <div class="tarjetas-txt"><div class="tarjetas-title">ICPE</div><div class="tarjetas-sub">Macro y micronutrientes<br>en 3 minutos</div></div></div>
+    </div>
+    <div id="tarjetas-c2" class="tarjetas-card" data-hf-group="Tarjeta 09 Carbono" data-anima-procedural>
+      <i class="ppr cut-l"></i>
+      <div class="tarjetas-in"><div class="tarjetas-num">09</div><div class="tarjetas-bar"></div>
+        <div class="tarjetas-txt"><div class="tarjetas-title">Carbono<br>orgánico</div></div></div>
+    </div>
+    <div id="tarjetas-c3" class="tarjetas-card" data-hf-group="Tarjeta 10 Textura" data-anima-procedural>
+      <i class="ppr cut-l"></i>
+      <div class="tarjetas-in"><div class="tarjetas-num">10</div><div class="tarjetas-bar"></div>
+        <div class="tarjetas-txt"><div class="tarjetas-title">Textura<br>con láser:</div><div class="tarjetas-sub">arena, limo, arcilla</div></div></div>
+    </div>
+  </div>
+  <script>
+    (() => {
+      const DUR = 12;
+      const cards = [1, 2, 3].map((k) => document.querySelector("#tarjetas-c" + k));
+      const WIN = [[null, 3.9], [3.9, 7.2], [7.2, null]];
+      const tl = gsap.timeline({ paused: true });
+      motion.drive(tl, DUR, (t) => {
+        cards.forEach((c, k) => {
+          const [a, b] = WIN[k];
+          let x = 0;
+          if (a != null) x += motion.tween(t, a, 1.0, 1060, 0, "inOut");
+          if (b != null) x += motion.tween(t, b, 1.0, 0, -1060, "inOut");
+          const vis = (a == null || t >= a) && (b == null || t < b + 1.01);
+          c.style.opacity = vis ? 1 : 0;
+          c.style.transform = "translateX(" + x.toFixed(1) + "px)";
+        });
+      });
+      window.__timelines["tarjetas"] = tl;
+    })();
+  </script>
+</template>

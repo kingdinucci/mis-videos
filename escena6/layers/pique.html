@@ -1,0 +1,74 @@
+<template>
+  <style>
+    #pique { position: absolute; inset: 0; pointer-events: none; }
+    #pique-pos { position: absolute; left: 660px; top: 687px; width: 340px; height: 518px; transform-origin: 50% 100%; filter: drop-shadow(8px 10px 3px rgba(4, 30, 24, .3)); }
+    .pique-scale { position: absolute; left: 0; top: 0; width: 919px; height: 1400px; transform: scale(0.37); transform-origin: 0 0; }
+    #pique-body { position: absolute; left: 0; top: 0; width: 919px; height: 1400px; display: block; }
+    #pique-eyes { position: absolute; left: 0; top: 0; -webkit-mask-image: url(assets/pique2-eyemask.png); mask-image: url(assets/pique2-eyemask.png); -webkit-mask-size: 919px 1400px; mask-size: 919px 1400px; }
+  </style>
+  <div id="pique" data-composition-id="pique" data-width="1080" data-height="1920">
+    <div id="pique-pos" data-hf-group="Pique">
+      <div class="pique-scale">
+        <img id="pique-body" src="assets/pique2-blank.png" crossorigin="anonymous" alt="Pique">
+        <svg id="pique-eyes" width="919" height="1400" viewBox="0 0 919 1400">
+          <g id="pique-pupil-l"><circle cx="298" cy="668" r="41" fill="#3E2215"/><circle cx="314" cy="648" r="12" fill="#F7F3EA"/></g>
+          <g id="pique-pupil-r"><circle cx="563" cy="636" r="44" fill="#3E2215"/><circle cx="580" cy="615" r="13" fill="#F7F3EA"/></g>
+        </svg>
+      </div>
+    </div>
+  </div>
+  <script>
+    (() => {
+      const DUR = 8;
+      const P = window.paper;
+      const tl = gsap.timeline({ paused: true });
+      const $ = (s) => document.querySelector(s);
+      const pos = $("#pique-pos"), pl = $("#pique-pupil-l"), pr = $("#pique-pupil-r");
+      const EYE = [819, 920];
+      const fall = (t) => { const p = P.cl((t - 0.7) / 1.2); return 690 + (1068 - 690) * (p * p * 0.55 + p * 0.45); };
+      // gaze direction (unit vector * amount) from the target at time t
+      function raw(t) {
+        let tg = null;
+        if (t < 0.7) tg = [483, 680];
+        else if (t < 1.9) tg = [483, fall(t) + 20];
+        else if (t < 2.4) tg = [483, 1060];
+        else if (t < 3.3) tg = [490, 820];
+        else if (t < 3.95) tg = [490, 900];
+        else if (t < 4.75) tg = null; // looks at the viewer while he nods
+        else if (t < 5.2) tg = [490, 900];
+        else if (t < 6.5) tg = [520, 1020];
+        else tg = [560, 760];
+        if (!tg) return [-4, 4];
+        const dx = tg[0] - EYE[0], dy = tg[1] - EYE[1], m = Math.hypot(dx, dy) || 1;
+        return [dx / m * 20, dy / m * 14];
+      }
+      // smoothed gaze: average over the last 0.24 s, so the eyes travel and never jump
+      function gaze(t) {
+        let x = 0, y = 0; const N = 12;
+        for (let i = 0; i < N; i++) { const g = raw(Math.max(0, t - i * 0.02)); x += g[0]; y += g[1]; }
+        return [x / N, y / N];
+      }
+      motion.drive(tl, DUR, (t) => {
+        const g = gaze(t);
+        const tr = "translate(" + g[0].toFixed(2) + "," + g[1].toFixed(2) + ")";
+        pl.setAttribute("transform", tr); pr.setAttribute("transform", tr);
+        let x = 0, y = 0, r = 0, s = 1;
+        // approval nod: one slow nod 4.0-4.7
+        const n = P.cl((t - 4.0) / 0.7);
+        const nod = Math.sin(Math.PI * P.sio(n));
+        r += -2.2 * nod; y += 7 * nod;
+        // walk into the door 6.85-8.0, calm steps
+        if (t >= 6.85) {
+          const wp = P.sio((t - 6.85) / 1.3);
+          const ph = (t - 6.85) / 0.44;
+          const env = P.ss((t - 6.85) / 0.25);
+          x = -270 * wp; s = 1 - 0.16 * wp;
+          r = 1.8 * Math.sin(Math.PI * ph) * env;
+          y = -5 * Math.abs(Math.sin(Math.PI * ph)) * env - 12 * wp;
+        }
+        pos.style.transform = "translate(" + x + "px," + y + "px) rotate(" + r + "deg) scale(" + s + ")";
+      });
+      window.__timelines["pique"] = tl;
+    })();
+  </script>
+</template>

@@ -1,0 +1,75 @@
+<template>
+  <style>
+    #carbono { position: absolute; inset: 0; overflow: hidden; }
+    #carbono-set { position: absolute; inset: 0; }
+    #carbono-curve { position: absolute; inset: 0; }
+    #carbono-oven { position: absolute; left: 44px; top: 392px; width: 312px; height: 116px; border-radius: 12px; background: #041E18; overflow: hidden; }
+    #carbono-glow { position: absolute; inset: 0; background: radial-gradient(closest-side, rgba(34, 188, 159, 0.85), rgba(34, 188, 159, 0) 100%); opacity: 0; }
+    #carbono-boat { position: absolute; left: 0; top: 452px; width: 96px; height: 34px; }
+    #carbono-boat i { position: absolute; left: 0; right: 0; bottom: 0; height: 22px; border-radius: 0 0 14px 14px; background: #F4F7F5; }
+    #carbono-boat b { position: absolute; left: 10px; right: 10px; top: 0; height: 18px; border-radius: 50% 50% 4px 4px; background: #6E4A30; }
+    #carbono-door { position: absolute; left: 44px; top: 392px; width: 312px; height: 116px; border-radius: 12px; background-color: #C9D1CD; }
+    #carbono-door i { position: absolute; left: 24px; right: 24px; top: 50px; height: 14px; border-radius: 7px; background: #9FAAA5; }
+    #carbono-dial { position: absolute; left: 384px; top: 176px; width: 140px; height: 140px; }
+    #carbono-needle { position: absolute; left: 66px; top: 18px; width: 8px; height: 56px; border-radius: 4px; background: #041E18; transform-origin: 4px 52px; }
+    #carbono-led { position: absolute; left: 412px; top: 430px; width: 34px; height: 34px; border-radius: 50%; background: #9AA3A0; }
+  </style>
+  <div id="carbono" data-composition-id="carbono" data-width="1080" data-height="1920">
+    <div id="carbono-set"></div>
+    <div id="carbono-mach" class="mach" data-hf-group="Analizador de carbono" data-anima-procedural>
+      <div class="mach-body ppr cut-l" style="left:10px;top:130px;width:540px;height:460px"></div>
+      <div class="mach-dark cut-s" style="left:44px;top:170px;width:312px;height:196px">
+        <svg id="carbono-curve" viewBox="0 0 312 196">
+          <path d="M18 168 H294" stroke="#2B5C4E" stroke-width="3" fill="none"/>
+          <path id="carbono-sig" pathLength="1" d="M18 166 C 70 166 96 164 118 150 C 140 132 146 34 160 34 C 174 34 182 132 204 150 C 226 164 254 166 294 166" stroke="#7EF0CD" stroke-width="7" stroke-linecap="round" fill="none" stroke-dasharray="1 1" stroke-dashoffset="1"/>
+        </svg>
+      </div>
+      <svg id="carbono-dial" viewBox="0 0 140 140" class="cut-s">
+        <circle cx="70" cy="70" r="66" fill="#FFFFFF"/>
+        <circle cx="70" cy="70" r="52" fill="none" stroke="#D9E1DD" stroke-width="12" stroke-dasharray="218 400" transform="rotate(150 70 70)"/>
+        <circle id="carbono-arc" cx="70" cy="70" r="52" fill="none" stroke="#1BAE70" stroke-width="12" stroke-dasharray="0 400" transform="rotate(150 70 70)"/>
+        <circle cx="70" cy="70" r="9" fill="#041E18"/>
+      </svg>
+      <div id="carbono-needle" style="left:450px;top:194px"></div>
+      <div class="mach-label" style="left:384px;top:330px;font-size:28px;font-weight:600;letter-spacing:0.02em">C org.</div>
+      <div id="carbono-oven" class="cut-s"><i id="carbono-glow"></i></div>
+      <div id="carbono-boat"><i></i><b></b></div>
+      <div id="carbono-doorwrap" style="position:absolute;left:0;top:0;width:560px;height:590px;clip-path:inset(392px 0 82px 0)">
+        <div id="carbono-door" class="ppr"><i></i></div>
+      </div>
+      <div id="carbono-led" class="cut-s"></div>
+      <div class="mach-grey ppr cut-s" style="left:10px;top:522px;width:540px;height:68px;border-radius:0 0 10px 10px"></div>
+    </div>
+  </div>
+  <script>
+    (() => {
+      const DUR = 4.3, T0 = 3.9;
+      const root = document.querySelector("#carbono");
+      const wall = paper.wall(root.querySelector("#carbono-set"));
+      const mach = root.querySelector("#carbono-mach");
+      const sig = root.querySelector("#carbono-sig"), arc = root.querySelector("#carbono-arc");
+      const needle = root.querySelector("#carbono-needle"), glow = root.querySelector("#carbono-glow");
+      const boat = root.querySelector("#carbono-boat"), door = root.querySelector("#carbono-door"), led = root.querySelector("#carbono-led");
+      const tl = gsap.timeline({ paused: true });
+      motion.drive(tl, DUR, (ts) => {
+        const tg = ts + T0;
+        // the wall is the same sheet as the scene before: it shows only after the hand-over
+        wall.style.opacity = tg < T0 + 1.0 ? 0 : 1;
+        mach.style.transform = "translateX(" + paper.slideX(tg, 3.9, 7.2).toFixed(1) + "px)";
+        // the sample boat slides into the oven, the door closes
+        boat.style.transform = "translateX(" + motion.tween(tg, 5.2, 0.6, 400, 150, "inOut").toFixed(1) + "px)";
+        boat.style.opacity = tg < 5.95 ? 1 : 0;
+        door.style.transform = "translateY(" + motion.tween(tg, 5.8, 0.35, -124, 0, "inOut").toFixed(1) + "px)";
+        glow.style.opacity = motion.tween(tg, 5.85, 0.6, 0, 0.9, "soft").toFixed(3);
+        const on = tg >= 5.85;
+        led.style.backgroundColor = on ? "#22BC9F" : "#9AA3A0";
+        // reading: the signal peak draws and the dial climbs
+        const p = motion.tween(tg, 5.95, 1.0, 0, 1, "inOut");
+        sig.setAttribute("stroke-dashoffset", (1 - p).toFixed(4));
+        arc.setAttribute("stroke-dasharray", (218 * 0.78 * p).toFixed(1) + " 400");
+        needle.style.transform = "rotate(" + (-120 + 0.78 * 240 * p).toFixed(2) + "deg)";
+      });
+      window.__timelines["carbono"] = tl;
+    })();
+  </script>
+</template>

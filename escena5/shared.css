@@ -1,0 +1,13 @@
+:root {
+  --color-ground: #F4F6F4;
+  --color-steel: #B9BEC3;
+  --color-ink: #041E18;
+  --color-muted: #4E5652;
+  --color-accent: #208471;
+  --color-green: #1BAE70;
+  --color-teal: #22BC9F;
+  --font-display: "Poppins", sans-serif;
+}
+.safe { position: absolute; top: 230px; right: 130px; bottom: 384px; left: 65px; }
+.paper { background-color: #FFFFFF; background-image: url(assets/fiber.png); background-size: 256px 256px; background-blend-mode: multiply; }
+.title { font-family: var(--font-display); font-weight: 800; text-transform: uppercase; color: var(--color-ink); }

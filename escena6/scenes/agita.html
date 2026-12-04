@@ -1,0 +1,108 @@
+<template>
+  <style>
+    #agita { position: absolute; inset: 0; overflow: hidden; }
+    #agita .abs { position: absolute; }
+    #agita-bidon { left: 70px; top: 600px; width: 460px; height: 600px; }
+    .ab-handle { left: 40px; top: 118px; width: 150px; height: 80px; border: 24px solid #17685A; border-bottom: none; border-radius: 46px 46px 0 0; box-sizing: border-box; }
+    .ab-body { left: 0; top: 170px; width: 320px; height: 430px; background-color: #208471; border-radius: 40px 40px 22px 22px; }
+    .ab-ridge { left: 22px; top: 210px; width: 276px; height: 14px; background-color: #1BAE70; border-radius: 7px; }
+    .ab-neck { left: 196px; top: 128px; width: 86px; height: 52px; background-color: #4E5652; border-radius: 8px 8px 0 0; }
+    .ab-tube { left: 228px; top: 30px; width: 24px; height: 110px; background-color: #B9BEC3; }
+    .ab-head { left: 196px; top: 0; width: 240px; height: 80px; }
+    .ab-headbar { left: 0; top: 10px; width: 240px; height: 40px; background-color: #E7EAE9; border-radius: 12px; }
+    .ab-nozzle { left: 200px; top: 38px; width: 28px; height: 40px; background-color: #B9BEC3; border-radius: 0 0 10px 10px; }
+    .ab-label { left: 24px; top: 300px; width: 272px; height: 196px; background-color: #FBFCFA; border-radius: 6px; display: flex; flex-direction: column; align-items: center; justify-content: center; gap: 6px; }
+    .ab-label .card-t { font-size: 36px; }
+    .ab-label .card-r { font-size: 28px; }
+    .ab-ico { width: 34px; height: 34px; border-radius: 0 50% 50% 50%; transform: rotate(45deg); background-color: rgba(64, 160, 220, .75); }
+    #agita-rack { left: 360px; top: 840px; width: 260px; height: 360px; transform-origin: 50% 100%; }
+    .ar-tube { top: 0; width: 62px; height: 330px; border: 4px solid #9AA2A8; border-top: none; border-radius: 0 0 31px 31px; background-color: rgba(255, 255, 255, .45); box-sizing: border-box; overflow: hidden; }
+    .ar-lip { top: -6px; width: 74px; height: 12px; background-color: #9AA2A8; border-radius: 6px; }
+    .ar-soil { position: absolute; left: 0; right: 0; bottom: 0; height: 78px; background-color: #5A3420; }
+    #agita-liq { position: absolute; left: -10px; right: -10px; bottom: 70px; height: 92px; background-color: rgba(70, 165, 228, .5); transform-origin: 50% 100%; }
+    .ar-bar { left: -12px; top: 70px; width: 284px; height: 40px; background-color: #B9BEC3; border-radius: 6px; }
+    .ar-leg { top: 100px; width: 18px; height: 230px; background-color: #8E959B; }
+    .ar-base { left: -12px; top: 318px; width: 284px; height: 34px; background-color: #8E959B; border-radius: 6px; }
+    #agita-shaker { left: 290px; top: 1052px; width: 400px; height: 148px; transform-origin: 50% 100%; }
+    .as-body { left: 0; top: 22px; width: 400px; height: 126px; background-color: #B9BEC3; border-radius: 18px; }
+    .as-plate { left: 20px; top: 0; width: 360px; height: 30px; background-color: #8E959B; border-radius: 8px; }
+    .as-panel { left: 34px; top: 56px; width: 150px; height: 64px; background-color: #041E18; border-radius: 8px; }
+    .as-led { left: 52px; top: 76px; width: 24px; height: 24px; border-radius: 50%; background-color: #22BC9F; }
+    .as-wave { left: 90px; top: 84px; width: 78px; height: 8px; border-radius: 4px; background-color: #1BAE70; }
+    .as-k1 { left: 236px; top: 58px; width: 58px; height: 58px; border-radius: 50%; background-color: #208471; }
+    .as-k2 { left: 312px; top: 58px; width: 58px; height: 58px; border-radius: 50%; background-color: #1BAE70; }
+    .as-tick { left: 25px; top: 4px; width: 8px; height: 22px; background-color: #FBFCFA; border-radius: 4px; }
+    .ag-mark { width: 52px; height: 12px; border-radius: 6px; background-color: #208471; }
+  </style>
+  <div id="agita" data-composition-id="agita" data-width="1080" data-height="1920">
+    <div class="lab-bg">
+      <div class="lb-tape cut pp"></div>
+      <div class="lb-shelf cut pp"></div>
+      <div id="agita-f1" class="lb-flask lb-f1 sh"></div><div id="agita-f2" class="lb-flask lb-f2 sh"></div><div id="agita-f3" class="lb-flask lb-f3 sh"></div>
+      <div class="lb-floor pp"></div>
+      <div class="lb-edge cut pp"></div>
+    </div>
+
+
+    <div id="agita-shaker" class="abs" data-hf-group="Agitador">
+      <div class="abs as-body cut pp"></div>
+      <div class="abs as-plate cut pp"></div>
+      <div class="abs as-panel cut"></div><div id="agita-led" class="abs as-led"></div><div class="abs as-wave"></div>
+      <div id="agita-k1" class="abs as-k1 cut pp"><div class="abs as-tick"></div></div>
+      <div class="abs as-k2 cut pp"></div>
+    </div>
+
+    <div id="agita-rack" class="abs" data-hf-group="Gradilla">
+      <div class="abs ar-leg" style="left:4px"></div><div class="abs ar-leg" style="left:238px"></div>
+      <div class="abs ar-tube" style="left:12px"></div>
+      <div class="abs ar-tube" style="left:92px"><div class="ar-soil pp"></div><div id="agita-liq"></div></div>
+      <div class="abs ar-tube" style="left:172px"></div>
+      <div class="abs ar-lip" style="left:6px"></div><div class="abs ar-lip" style="left:86px"></div><div class="abs ar-lip" style="left:166px"></div>
+      <div class="abs ar-bar cut pp"></div>
+      <div class="abs ar-base cut pp"></div>
+    </div>
+
+    <div id="agita-bidon" class="abs" data-hf-group="Bidón">
+      <div class="abs ab-tube sh"></div>
+      <div class="abs ab-head"><div class="abs ab-headbar cut pp"></div><div class="abs ab-nozzle cut"></div></div>
+      <div class="abs ab-handle cut"></div>
+      <div class="abs ab-neck cut pp"></div>
+      <div class="abs ab-body cut pp"></div>
+      <div class="abs ab-ridge cut"></div>
+      <div class="abs ab-label cut pp"><div class="ab-ico"></div><div class="card-t">Extractiva</div><div class="card-r">solución</div></div>
+    </div>
+  </div>
+  <script>
+    (() => {
+      const DUR = 2.5;
+      const P = window.paper;
+      const tl = gsap.timeline({ paused: true });
+      const $ = (s) => document.querySelector(s);
+      const bidon = $("#agita-bidon"), rack = $("#agita-rack"), shaker = $("#agita-shaker"), liq = $("#agita-liq");
+      const k1 = $("#agita-k1"), led = $("#agita-led");
+      const flasks = [1, 2, 3].map((i) => $("#agita-f" + i));
+      motion.drive(tl, DUR, (t) => {
+        // bidón slides out left 0.05-0.6
+        const bp = P.sio((t - 0.05) / 0.55);
+        P.tf(bidon, { x: -660 * bp });
+        // shaker slides in from the left 0.1-0.75
+        const sp = P.sio((t - 0.1) / 0.65);
+        const sx = -820 * (1 - sp);
+        // rack lifts onto the plate 0.55-1.1 on a low arc
+        const lp = P.sio((t - 0.55) / 0.55);
+        const ry = -148 * lp - 46 * Math.sin(Math.PI * lp);
+        // orbital shaking from 1.1: smooth, even oscillation that fades in
+        const on = P.ss((t - 1.1) / 0.3);
+        const w = 2 * Math.PI * 4.2 * Math.max(0, t - 1.1);
+        const ox = 5.5 * on * Math.sin(w), oy = 1.8 * on * Math.sin(2 * w);
+        P.tf(shaker, { x: sx + ox * 0.25 });
+        P.tf(rack, { x: ox, y: ry + oy });
+        P.tf(liq, { r: -1.4 * ox });
+        k1.style.transform = "rotate(" + 140 * P.sio((t - 0.85) / 0.4) + "deg)";
+        led.style.opacity = 0.45 + 0.55 * on;
+        flasks.forEach((f, j) => P.tf(f, { r: 0.5 * on * Math.sin(w + j) }));
+      });
+      window.__timelines["agita"] = tl;
+    })();
+  </script>
+</template>

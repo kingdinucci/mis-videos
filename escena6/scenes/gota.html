@@ -1,0 +1,111 @@
+<template>
+  <style>
+    #gota { position: absolute; inset: 0; overflow: hidden; }
+    #gota .abs { position: absolute; }
+    #gota-bidon { left: 70px; top: 600px; width: 460px; height: 600px; }
+    .gb-handle { left: 40px; top: 118px; width: 150px; height: 80px; border: 24px solid #17685A; border-bottom: none; border-radius: 46px 46px 0 0; box-sizing: border-box; }
+    .gb-body { left: 0; top: 170px; width: 320px; height: 430px; background-color: #208471; border-radius: 40px 40px 22px 22px; }
+    .gb-ridge { left: 22px; top: 210px; width: 276px; height: 14px; background-color: #1BAE70; border-radius: 7px; }
+    .gb-neck { left: 196px; top: 128px; width: 86px; height: 52px; background-color: #4E5652; border-radius: 8px 8px 0 0; }
+    .gb-tube { left: 228px; top: 30px; width: 24px; height: 110px; background-color: #B9BEC3; }
+    #gota-head { left: 196px; top: 0; width: 240px; height: 80px; }
+    .gb-headbar { left: 0; top: 10px; width: 240px; height: 40px; background-color: #E7EAE9; border-radius: 12px; }
+    .gb-nozzle { left: 200px; top: 38px; width: 28px; height: 40px; background-color: #B9BEC3; border-radius: 0 0 10px 10px; }
+    .gb-label { left: 24px; top: 300px; width: 272px; height: 196px; background-color: #FBFCFA; border-radius: 6px; display: flex; flex-direction: column; align-items: center; justify-content: center; gap: 6px; }
+    .gb-label .card-t { font-size: 36px; }
+    .gb-label .card-r { font-size: 28px; }
+    .gb-ico { width: 34px; height: 34px; border-radius: 0 50% 50% 50%; transform: rotate(45deg); background-color: rgba(64, 160, 220, .75); }
+    #gota-drop { left: 463px; top: 650px; width: 40px; height: 56px; transform-origin: 50% 0; }
+    .gd-shape { position: absolute; left: 3px; top: 12px; width: 34px; height: 34px; border-radius: 0 50% 50% 50%; transform: rotate(45deg); background-color: rgba(70, 165, 228, .58); border: 3px solid rgba(255, 255, 255, .75); }
+    .gd-hi { position: absolute; left: 13px; top: 28px; width: 8px; height: 12px; border-radius: 50%; background-color: rgba(255, 255, 255, .85); }
+    #gota-crown { left: 443px; top: 1040px; width: 80px; height: 50px; transform-origin: 50% 100%; }
+    .gc-d { position: absolute; left: 474px; width: 16px; height: 16px; border-radius: 50%; background-color: rgba(70, 165, 228, .7); border: 2px solid rgba(255, 255, 255, .8); }
+    #gota-rack { left: 360px; top: 840px; width: 260px; height: 360px; }
+    .gr-tube { top: 0; width: 62px; height: 330px; border: 4px solid #9AA2A8; border-top: none; border-radius: 0 0 31px 31px; background-color: rgba(255, 255, 255, .45); box-sizing: border-box; overflow: hidden; }
+    .gr-lip { top: -6px; width: 74px; height: 12px; background-color: #9AA2A8; border-radius: 6px; }
+    .gr-soil { position: absolute; left: 0; right: 0; bottom: 0; height: 78px; background-color: #5A3420; }
+    #gota-liq { position: absolute; left: 0; right: 0; bottom: 78px; height: 84px; background-color: rgba(70, 165, 228, .5); transform-origin: 50% 100%; }
+    .gr-bar { left: -12px; top: 70px; width: 284px; height: 40px; background-color: #B9BEC3; border-radius: 6px; }
+    .gr-leg { top: 100px; width: 18px; height: 230px; background-color: #8E959B; }
+    .gr-base { left: -12px; top: 318px; width: 284px; height: 34px; background-color: #8E959B; border-radius: 6px; }
+  </style>
+  <div id="gota" data-composition-id="gota" data-width="1080" data-height="1920">
+    <div class="lab-bg">
+      <div class="lb-tape cut pp"></div>
+      <div class="lb-shelf cut pp"></div>
+      <div class="lb-flask lb-f1 sh"></div><div class="lb-flask lb-f2 sh"></div><div class="lb-flask lb-f3 sh"></div>
+      <div class="lb-floor pp"></div>
+      <div class="lb-edge cut pp"></div>
+    </div>
+
+    <div id="gota-drop" class="abs"><div class="gd-shape pp"></div><div class="gd-hi"></div></div>
+    <div id="gota-crown" class="abs">
+      <svg width="80" height="50" viewBox="0 0 80 50"><path d="M2 50 L8 18 L16 36 L24 6 L33 32 L40 0 L47 32 L56 6 L64 36 L72 18 L78 50 Z" fill="rgba(70,165,228,.62)" stroke="rgba(255,255,255,.85)" stroke-width="3" stroke-linejoin="round"/></svg>
+    </div>
+    <div id="gota-d1" class="gc-d"></div><div id="gota-d2" class="gc-d"></div><div id="gota-d3" class="gc-d"></div><div id="gota-d4" class="gc-d"></div>
+
+    <div id="gota-rack" class="abs" data-hf-group="Gradilla">
+      <div class="abs gr-leg" style="left:4px"></div><div class="abs gr-leg" style="left:238px"></div>
+      <div class="abs gr-tube" style="left:12px"></div>
+      <div class="abs gr-tube" style="left:92px"><div class="gr-soil pp"></div><div id="gota-liq"></div></div>
+      <div class="abs gr-tube" style="left:172px"></div>
+      <div class="abs gr-lip" style="left:6px"></div><div class="abs gr-lip" style="left:86px"></div><div class="abs gr-lip" style="left:166px"></div>
+      <div class="abs gr-bar cut pp"></div>
+      <div class="abs gr-base cut pp"></div>
+    </div>
+
+    <div id="gota-bidon" class="abs" data-hf-group="Bidón">
+      <div class="abs gb-tube sh"></div>
+      <div id="gota-head" class="abs"><div class="abs gb-headbar cut pp"></div><div class="abs gb-nozzle cut"></div></div>
+      <div class="abs gb-handle cut"></div>
+      <div class="abs gb-neck cut pp"></div>
+      <div class="abs gb-body cut pp"></div>
+      <div class="abs gb-ridge cut"></div>
+      <div class="abs gb-label cut pp"><div class="gb-ico"></div><div class="card-t">Extractiva</div><div class="card-r">solución</div></div>
+    </div>
+  </div>
+  <script>
+    (() => {
+      const DUR = 2.4;
+      const P = window.paper;
+      const tl = gsap.timeline({ paused: true });
+      const $ = (s) => document.querySelector(s);
+      const drop = $("#gota-drop"), head = $("#gota-head"), liq = $("#gota-liq"), crown = $("#gota-crown");
+      const bidon = $("#gota-bidon"), rack = $("#gota-rack");
+      const ds = [1, 2, 3, 4].map((i) => $("#gota-d" + i));
+      const DX = [-22, 20, -10, 12], DH = [70, 64, 96, 88];
+      const fall = (t) => { const p = P.cl((t - 0.7) / 1.2); return 690 + (1068 - 690) * (p * p * 0.55 + p * 0.45); };
+      motion.drive(tl, DUR, (t) => {
+        // pump press: smooth down and up
+        const press = 16 * P.sio((t - 0.2) / 0.25) * (1 - P.sio((t - 0.65) / 0.35));
+        P.tf(head, { y: press });
+        P.tf(bidon, {});
+        P.tf(rack, {});
+        // drop: forms 0.35-0.7 at nozzle tip, falls slow-mo to 1.9 (no stretch)
+        let dy = 0, ds_ = 0;
+        if (t < 0.35) ds_ = 0;
+        else if (t < 0.7) { ds_ = P.ss((t - 0.35) / 0.35); dy = 8 * ds_; }
+        else if (t < 1.9) { ds_ = 1; dy = fall(t) - 650; }
+        else ds_ = 0;
+        drop.style.opacity = ds_ > 0 ? 1 : 0;
+        P.tf(drop, { y: dy, s: Math.max(0.01, ds_) });
+        // splash at 1.9: a soft crown that rises and settles
+        const sp = t - 1.9;
+        const cOn = sp >= 0 && sp < 0.5;
+        crown.style.opacity = cOn ? 1 - P.ss((sp - 0.3) / 0.2) : 0;
+        P.tf(crown, { sx: 1 + (cOn ? sp * 0.5 : 0), sy: cOn ? Math.max(0.05, Math.sin(Math.PI * P.cl(sp / 0.5))) : 0.01 });
+        ds.forEach((d, i) => {
+          const on = sp >= 0.04 && sp < 0.5;
+          const p = P.cl((sp - 0.04) / 0.46);
+          d.style.opacity = on ? 1 - P.ss((p - 0.6) / 0.4) : 0;
+          const y = 1040 - DH[i] * (4 * p * (1 - p));
+          d.style.top = "0px";
+          P.tf(d, { x: DX[i] * p * 1.6, y: y + p * 20, s: on ? 1 - p * 0.4 : 0.01 });
+        });
+        // liquid rises after splash, eased
+        P.tf(liq, { sy: Math.max(0.001, P.sio((t - 1.9) / 0.45)) });
+      });
+      window.__timelines["gota"] = tl;
+    })();
+  </script>
+</template>

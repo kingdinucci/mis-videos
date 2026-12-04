@@ -1,0 +1,93 @@
+<template>
+  <style>
+    #mesada { position: absolute; inset: 0; pointer-events: none; }
+    #mesada-top { position: absolute; left: -40px; right: -40px; top: 1168px; height: 50px; background-color: #FFFFFF; border-radius: 6px; }
+    #mesada-front { position: absolute; left: -40px; right: -40px; top: 1208px; bottom: -60px; background-color: #EEF2EF; }
+    .mesada-ltr { position: absolute; top: 1236px; width: 104px; height: 116px; display: flex; align-items: center; justify-content: center; }
+    .mesada-ltr i { position: absolute; inset: 0; background-color: #FFFFFF; border-radius: 6px; }
+    .mesada-ltr b { position: relative; font: 800 62px/1 "Poppins", sans-serif; letter-spacing: -0.02em; white-space: nowrap; }
+    .mesada-tagw { position: absolute; top: 1238px; width: 240px; height: 80px; display: flex; justify-content: center; }
+    .mesada-tag { position: relative; height: 80px; padding: 0 26px; display: flex; align-items: center; }
+    .mesada-tag i { position: absolute; inset: 0; background-color: #FFFFFF; border-radius: 6px; }
+    .mesada-tag em { position: absolute; left: 50%; top: -10px; width: 18px; height: 18px; margin-left: -9px; border-radius: 50%; background: #1BAE70; z-index: 2; }
+    .mesada-tag b { position: relative; font: 700 40px/1 "Poppins", sans-serif; color: #041E18; white-space: nowrap; }
+    #mesada-count { position: absolute; left: 65px; top: 1376px; width: 885px; height: 214px; display: flex; align-items: center; gap: 30px; }
+    #mesada-num { font: 800 220px/1 "Poppins", sans-serif; letter-spacing: -0.04em; font-variant-numeric: tabular-nums; color: #041E18; white-space: nowrap; }
+    #mesada-lab { display: flex; flex-direction: column; gap: 12px; padding-top: 18px; }
+    #mesada-word { font: 700 46px/1.05 "Poppins", sans-serif; letter-spacing: 0.02em; color: #041E18; white-space: nowrap; }
+    #mesada-rule { height: 10px; border-radius: 5px; background: #1BAE70; transform-origin: 0 50%; transform: scaleX(0); }
+    #mesada-notches { position: absolute; left: 65px; top: 1606px; width: 885px; height: 40px; display: flex; gap: 6px; }
+    #mesada-notches span { position: relative; flex: 1; border-radius: 4px; background: #CED8D3; overflow: hidden; }
+    #mesada-notches span i { position: absolute; inset: 0; background: #1BAE70; opacity: 0; }
+  </style>
+  <div id="mesada" data-composition-id="mesada" data-width="1080" data-height="1920">
+    <div id="mesada-front" class="ppr cut-l"></div>
+    <div id="mesada-top" class="ppr cut"></div>
+    <div id="mesada-ltrs" data-hf-group="Letras de nutrientes" data-anima-procedural></div>
+    <div id="mesada-tags" data-hf-group="Etiquetas de suelo" data-anima-procedural></div>
+    <div id="mesada-count" data-hf-group="Contador" data-anima-procedural>
+      <div id="mesada-num">00</div>
+      <div id="mesada-lab"><div id="mesada-word">DETERMINACIONES</div><div id="mesada-rule"></div></div>
+    </div>
+    <div id="mesada-notches" data-anima-procedural></div>
+  </div>
+  <script>
+    (() => {
+      const DUR = 12;
+      const root = document.querySelector("#mesada");
+      const LET = [["N", "#208471"], ["P", "#041E18"], ["K", "#208471"], ["Zn", "#041E18"], ["B", "#208471"], ["Ca", "#041E18"], ["Mg", "#208471"]];
+      const lbox = root.querySelector("#mesada-ltrs");
+      const ltrs = LET.map((L, i) => {
+        const d = document.createElement("div");
+        d.className = "mesada-ltr";
+        d.style.left = (107 + i * 116) + "px";
+        d.innerHTML = '<i class="ppr cut-s"></i><b style="color:' + L[1] + '">' + L[0] + "</b>";
+        lbox.appendChild(d);
+        return d;
+      });
+      const tbox = root.querySelector("#mesada-tags");
+      const tags = paper.PILES.map((P, k) => {
+        const w = document.createElement("div");
+        w.className = "mesada-tagw";
+        w.style.left = (paper.PILE_X[k] - 120) + "px";
+        w.innerHTML = '<div class="mesada-tag"><em></em><i class="ppr cut-s"></i><b>' + P.name + "</b></div>";
+        tbox.appendChild(w);
+        return w;
+      });
+      const nbox = root.querySelector("#mesada-notches");
+      const notches = [];
+      for (let i = 0; i < 26; i++) {
+        const s = document.createElement("span");
+        s.innerHTML = "<i></i>";
+        nbox.appendChild(s);
+        notches.push(s.firstChild);
+      }
+      const num = root.querySelector("#mesada-num"), rule = root.querySelector("#mesada-rule");
+      const mix = (a, b, p) => "rgb(" + a.map((v, i) => Math.round(v + (b[i] - v) * p)).join(",") + ")";
+      const tl = gsap.timeline({ paused: true });
+      motion.drive(tl, DUR, (t) => {
+        // nutrient letters: one per reading, then they leave together before the laser
+        ltrs.forEach((e, i) => {
+          const a = motion.tween(t, paper.LETTER_T(i), 0.45, 0, 1, "out");
+          const b = motion.tween(t, 7.2 + 0.04 * i, 0.4, 0, 1, "in");
+          e.style.opacity = (a * (1 - b)).toFixed(3);
+          e.style.transform = "translateY(" + (18 * (1 - a) + 22 * b).toFixed(1) + "px)";
+        });
+        tags.forEach((e, k) => {
+          const a = motion.tween(t, paper.PILE_T(k) + 0.1, 0.5, 0, 1, "out");
+          e.style.opacity = a.toFixed(3);
+          e.style.transform = "translateY(" + (-14 * (1 - a)).toFixed(1) + "px)";
+        });
+        // 26 determinations: ICPE 16, carbon 3, laser texture 7
+        const v = 16 * motion.tween(t, 0.4, 2.9, 0, 1, "inOut") + 3 * motion.tween(t, 5.95, 1.0, 0, 1, "inOut") + 7 * motion.tween(t, 9.0, 0.9, 0, 1, "inOut");
+        const n = Math.min(26, Math.round(v));
+        num.textContent = String(n).padStart(2, "0");
+        const done = motion.tween(t, 9.9, 0.5, 0, 1, "soft");
+        num.style.color = mix([4, 30, 24], [32, 132, 113], done);
+        rule.style.transform = "scaleX(" + motion.tween(t, 9.9, 0.7, 0, 1, "inOut").toFixed(3) + ")";
+        notches.forEach((e, i) => { e.style.opacity = paper.clamp(v - i, 0, 1).toFixed(3); });
+      });
+      window.__timelines["mesada"] = tl;
+    })();
+  </script>
+</template>

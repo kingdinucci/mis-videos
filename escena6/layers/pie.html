@@ -1,0 +1,23 @@
+<template>
+  <style>
+    #pie { position: absolute; inset: 0; pointer-events: none; }
+    #pie-under { position: absolute; left: -30px; right: -30px; top: 1738px; height: 40px; background-color: #041E18; }
+    #pie-strip { position: absolute; left: -30px; right: -30px; top: 1750px; bottom: -30px; background-color: #FBFCFA; display: flex; align-items: flex-start; justify-content: center; padding-top: 22px; }
+    #pie-logo { height: 128px; width: auto; display: block; }
+    #pie-rule { position: absolute; left: 0; right: 0; bottom: 30px; height: 14px; background-color: #1BAE70; }
+  </style>
+  <div id="pie" data-composition-id="pie" data-width="1080" data-height="1920">
+    <div id="pie-under" class="cut"></div>
+    <div id="pie-strip" class="cut pp" data-hf-group="Pie AgLab">
+      <img id="pie-logo" src="assets/aglab.png" crossorigin="anonymous" alt="AgLab · Laboratorio Agronómico">
+      <div id="pie-rule"></div>
+    </div>
+  </div>
+  <script>
+    (() => {
+      const tl = gsap.timeline({ paused: true });
+      tl.set("#pie-strip", { opacity: 1 }, 0);
+      window.__timelines["pie"] = tl;
+    })();
+  </script>
+</template>

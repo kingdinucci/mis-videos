@@ -1,0 +1,46 @@
+<template>
+  <style>
+    #cartel { position: absolute; inset: 0; pointer-events: none; }
+    #cartel-sign { position: absolute; left: 90px; top: -40px; width: 900px; height: 520px; transform-origin: 450px 0; }
+    .ct-string { position: absolute; top: 0; width: 5px; height: 300px; background-color: #041E18; }
+    #cartel-card { position: absolute; left: 0; top: 290px; width: 900px; height: 220px; background-color: #FBFCFA; border-radius: 8px; }
+    .ct-face { position: absolute; inset: 0; display: flex; align-items: center; justify-content: center; gap: 40px; padding: 0 40px; }
+    .ct-badge { flex: none; width: 150px; height: 150px; border-radius: 50%; background-color: #041E18; display: flex; align-items: center; justify-content: center; color: #FBFCFA; font-family: var(--font); font-weight: 800; font-size: 66px; letter-spacing: -0.02em; }
+    .ct-face .card-t { font-size: 64px; }
+    .ct-pin { position: absolute; top: 300px; width: 22px; height: 22px; border-radius: 50%; background-color: #1BAE70; }
+  </style>
+  <div id="cartel" data-composition-id="cartel" data-width="1080" data-height="1920">
+    <div id="cartel-sign" data-hf-group="Cartel">
+      <div class="ct-string" style="left:140px"></div><div class="ct-string" style="left:755px"></div>
+      <div id="cartel-card" class="cut pp">
+        <div id="cartel-a" class="ct-face"><div class="ct-badge cut pp">06</div><div class="card-t" data-fit="620">Agregado de<br>extractiva</div></div>
+        <div id="cartel-b" class="ct-face" style="opacity:0"><div class="ct-badge cut pp" style="background-color:#208471">07</div><div class="card-t" data-fit="620">Agitación y<br>filtrado</div></div>
+      </div>
+      <div class="ct-pin" style="left:132px"></div><div class="ct-pin" style="left:747px"></div>
+    </div>
+  </div>
+  <script>
+    (() => {
+      const DUR = 8;
+      const P = window.paper;
+      const tl = gsap.timeline({ paused: true });
+      const $ = (s) => document.querySelector(s);
+      const sign = $("#cartel-sign"), card = $("#cartel-card"), fa = $("#cartel-a"), fb = $("#cartel-b");
+      motion.drive(tl, DUR, (t) => {
+        // a slow, even sway of a hanging card
+        const r = 0.9 * Math.sin(2 * Math.PI * 0.22 * t);
+        // card turns over around its vertical axis 2.2-2.6
+        let sx = 1;
+        if (t >= 2.2 && t < 2.4) sx = Math.max(0.03, 1 - P.sio((t - 2.2) / 0.2));
+        else if (t >= 2.4 && t < 2.6) sx = Math.max(0.03, P.sio((t - 2.4) / 0.2));
+        const b = t >= 2.4;
+        fa.style.opacity = b ? 0 : 1; fb.style.opacity = b ? 1 : 0;
+        card.style.transform = "scale(" + sx + ",1)";
+        // rises out 6.1-6.7, smooth
+        const y = -600 * P.sio((t - 6.1) / 0.6);
+        sign.style.transform = "translate(0px," + y + "px) rotate(" + r + "deg)";
+      });
+      window.__timelines["cartel"] = tl;
+    })();
+  </script>
+</template>

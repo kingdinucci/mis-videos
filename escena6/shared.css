@@ -1,0 +1,29 @@
+:root {
+  --color-ground: #F4F6F4;
+  --color-ink: #041E18;
+  --color-muted: #4E5652;
+  --color-accent: #22BC9F;
+  --g1: #208471;
+  --g2: #1BAE70;
+  --steel: #B9BEC3;
+  --steel-d: #8E959B;
+  --paper: #FBFCFA;
+  --font: 'Poppins', sans-serif;
+}
+.safe { position: absolute; inset: 230px 130px 384px 65px; }
+.pp { background-image: url(assets/fiber.png); background-size: 300px 300px; }
+.cut { filter: url(#rough) drop-shadow(6px 8px 2px rgba(4, 30, 24, .28)); }
+.sh { filter: drop-shadow(6px 8px 2px rgba(4, 30, 24, .28)); }
+.abs { position: absolute; }
+.lab-bg { position: absolute; inset: 0; background-color: #F4F6F4; background-image: url(assets/fiber.png); background-size: 360px 360px; }
+.lab-bg .lb-tape { position: absolute; left: -20px; right: -20px; top: 1090px; height: 26px; background-color: #CFE9E1; }
+.lab-bg .lb-floor { position: absolute; left: -30px; right: -30px; top: 1205px; bottom: -30px; background-color: #DDE1DF; }
+.lab-bg .lb-edge { position: absolute; left: -30px; right: -30px; top: 1192px; height: 44px; background-color: var(--steel); }
+.lab-bg .lb-shelf { position: absolute; left: 700px; top: 640px; width: 330px; height: 22px; background-color: var(--steel); }
+.lab-bg .lb-flask { position: absolute; background-color: rgba(255,255,255,.7); border: 4px solid #A6ADB2; }
+.lab-bg .lb-f1 { left: 745px; top: 548px; width: 56px; height: 92px; border-radius: 10px 10px 6px 6px; }
+.lab-bg .lb-f2 { left: 830px; top: 520px; width: 70px; height: 120px; border-radius: 50% 50% 8px 8px / 30% 30% 8px 8px; }
+.lab-bg .lb-f3 { left: 930px; top: 566px; width: 50px; height: 74px; border-radius: 8px; }
+.lab-bg .lb-liq { position: absolute; left: 0; right: 0; bottom: 0; }
+.card-t { font-family: var(--font); font-weight: 800; text-transform: uppercase; color: var(--color-ink); letter-spacing: -0.01em; line-height: 1.04; }
+.card-r { font-family: var(--font); font-weight: 400; color: var(--color-muted); }

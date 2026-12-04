@@ -1,0 +1,16 @@
+<template>
+  <style>
+    #grain { position: absolute; inset: 0; pointer-events: none; }
+    #grain-tex { position: absolute; inset: 0; opacity: 0.22; mix-blend-mode: soft-light; background-size: 360px 360px; }
+  </style>
+  <div id="grain" data-composition-id="grain" data-width="1080" data-height="1920">
+    <div id="grain-tex" class="fib"></div>
+  </div>
+  <script>
+    (() => {
+      const tl = gsap.timeline({ paused: true });
+      tl.set({}, {}, 12);
+      window.__timelines["grain"] = tl;
+    })();
+  </script>
+</template>

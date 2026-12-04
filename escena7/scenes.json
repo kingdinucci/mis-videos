@@ -1,0 +1,43 @@
+{"v": 1, "width": 1080, "height": 1920, "background": "#041E18",
+ "plan": "mood: illustrated · Cut paper (paleta Experta 50% verde noche + 50% papel blanco, Poppins; nuevas reglas: motion de marca adulto, sin rebotes ni overshoot, ease suave)\nno component search: the brief fixes every shot (sala de medición, datos dados)\nlayout 1080x1920: tarjeta de dato 236-536 arriba sobre verde noche; Pique (hoja nueva, gorra Experta) a la izquierda x 30-450 parado en la mesada (y 1190), mirando a la derecha; el equipo de turno a la derecha x 470-1030 y se desliza por la mesada; frente de mesada blanco con fila A (letras / etiquetas de suelo) y fila B (contador 26 DETERMINACIONES + 26 muescas); pie de papel blanco 1706-1920 con logo AgLab fijo\nstyleframe 0.00s: ICPE en la mesada, tarjeta '08 · ICPE / Macro y micronutrientes en 3 minutos', contador en 00, Pique observando\nstyleframe 3.40s: las 7 letras N P K Zn B Ca Mg alineadas en la fila A, espectro completo en la pantalla del ICPE, contador 16\nstyleframe 6.60s: analizador de carbono con la curva de señal dibujándose, tarjeta '09 · Carbono orgánico'\nstyleframe 10.40s: láser atravesando la celda, piles Arena / Limo / Arcilla con etiquetas libres de Pique, contador completo 26 DETERMINACIONES en verde\nsound: solo efectos (zumbido de equipos, clics de medición, láser suave, papel), sin música ni voz",
+ "scenes": [
+  {"id": "icpe", "name": "El ICPE", "dur": 4.9, "desc": "El ICPE lee el espectro; N, P, K, Zn, B, Ca, Mg se alinean."},
+  {"id": "carbono", "name": "Carbono", "dur": 4.3, "desc": "Entra el analizador, la muestra entra al horno, la curva de carbono se dibuja.", "in": {"kind": "custom", "overlap": 1.0}},
+  {"id": "laser", "name": "El láser", "dur": 4.8, "desc": "El láser atraviesa la celda; arena, limo y arcilla aparecen; el contador llega a 26.", "in": {"kind": "custom", "overlap": 1.0}}
+ ],
+ "layers": [
+  {"id": "mesada", "from": "icpe", "to": "laser", "z": 10},
+  {"id": "pique", "from": "icpe", "to": "laser", "z": 20},
+  {"id": "tarjetas", "from": "icpe", "to": "laser", "z": 25},
+  {"id": "pie", "from": "icpe", "to": "laser", "z": 30},
+  {"id": "grain", "from": "icpe", "to": "laser", "z": 60}
+ ],
+ "audio": [
+  {"id": "hum-icpe", "src": "assets/sfx/whoosh/light-whoosh-02.flac", "start": 0, "volume": 0.12, "sound": "sfx"},
+  {"id": "ltr-1", "src": "assets/sfx/tiles/paper-tiles-03.flac", "start": 0.54, "volume": 0.06, "sound": "sfx"},
+  {"id": "ltr-2", "src": "assets/sfx/click/tonal-click-10.flac", "start": 1.03, "volume": 0.05, "sound": "sfx"},
+  {"id": "ltr-3", "src": "assets/sfx/tiles/paper-tiles-03.flac", "start": 1.44, "volume": 0.055, "sound": "sfx"},
+  {"id": "ltr-4", "src": "assets/sfx/click/tonal-click-10.flac", "start": 1.93, "volume": 0.05, "sound": "sfx"},
+  {"id": "ltr-5", "src": "assets/sfx/tiles/paper-tiles-03.flac", "start": 2.34, "volume": 0.06, "sound": "sfx"},
+  {"id": "ltr-6", "src": "assets/sfx/click/tonal-click-10.flac", "start": 2.83, "volume": 0.05, "sound": "sfx"},
+  {"id": "ltr-7", "src": "assets/sfx/tiles/paper-tiles-03.flac", "start": 3.24, "volume": 0.06, "sound": "sfx"},
+  {"id": "card-out-1", "src": "assets/sfx/whoosh/swipe-hand.flac", "start": 4.16, "volume": 0.06, "sound": "sfx"},
+  {"id": "carb-slide", "src": "assets/sfx/foley/slide.flac", "start": 4.23, "volume": 0.09, "sound": "sfx"},
+  {"id": "card-in-2", "src": "assets/sfx/foley/paper-turn-03.flac", "start": 4.26, "volume": 0.08, "sound": "sfx"},
+  {"id": "hum-carb", "src": "assets/sfx/whoosh/light-whoosh-02.flac", "start": 5.0, "volume": 0.1, "sound": "sfx"},
+  {"id": "carb-insert", "src": "assets/sfx/foley/mechanical-insert.flac", "start": 5.68, "volume": 0.11, "sound": "sfx"},
+  {"id": "carb-click-1", "src": "assets/sfx/click/digital-click-04.flac", "start": 6.15, "volume": 0.06, "sound": "sfx"},
+  {"id": "carb-click-2", "src": "assets/sfx/click/digital-click-04.flac", "start": 6.55, "volume": 0.05, "sound": "sfx"},
+  {"id": "carb-read", "src": "assets/sfx/bleep/bleep-data-notification-03.flac", "start": 6.8, "volume": 0.08, "sound": "sfx"},
+  {"id": "card-out-2", "src": "assets/sfx/whoosh/swipe-hand.flac", "start": 7.46, "volume": 0.06, "sound": "sfx"},
+  {"id": "laser-slide", "src": "assets/sfx/foley/slide.flac", "start": 7.53, "volume": 0.09, "sound": "sfx"},
+  {"id": "card-in-3", "src": "assets/sfx/foley/paper-turn-03.flac", "start": 7.56, "volume": 0.08, "sound": "sfx"},
+  {"id": "laser-on", "src": "assets/sfx/whoosh/resonant-light-whoosh.flac", "start": 8.45, "volume": 0.1, "sound": "sfx"},
+  {"id": "hum-laser", "src": "assets/sfx/whoosh/light-whoosh-02.flac", "start": 8.9, "volume": 0.08, "sound": "sfx"},
+  {"id": "pile-1", "src": "assets/sfx/tiles/paper-tiles-03.flac", "start": 9.4, "volume": 0.06, "sound": "sfx"},
+  {"id": "pile-2", "src": "assets/sfx/tiles/paper-tiles-03.flac", "start": 9.7, "volume": 0.055, "sound": "sfx"},
+  {"id": "pile-3", "src": "assets/sfx/tiles/paper-tiles-03.flac", "start": 10.0, "volume": 0.06, "sound": "sfx"},
+  {"id": "count-done", "src": "assets/sfx/chime/success-click.flac", "start": 10.17, "volume": 0.15, "sound": "sfx"}
+ ],
+ "fonts": ["fonts/poppins.css"],
+ "scripts": ["paper.js"]}

@@ -1,0 +1,69 @@
+<template>
+  <style>
+    #icpe { position: absolute; inset: 0; overflow: hidden; }
+    #icpe-set { position: absolute; inset: 0; }
+    #icpe-lines { position: absolute; inset: 24px 26px 34px; }
+    .icpe-line { position: absolute; bottom: 0; width: 9px; border-radius: 5px 5px 1px 1px; transform-origin: 50% 100%; }
+    #icpe-base { position: absolute; left: 22px; right: 22px; bottom: 28px; height: 3px; background: #2B5C4E; }
+    #icpe-torch { position: absolute; left: 404px; top: 352px; width: 104px; height: 104px; border-radius: 50%; background: #041E18; overflow: hidden; }
+    #icpe-torch i { position: absolute; inset: 0; background: radial-gradient(closest-side, rgba(126, 240, 205, 0.95), rgba(34, 188, 159, 0.55) 45%, rgba(34, 188, 159, 0) 100%); }
+    #icpe-torch b { position: absolute; left: 40px; top: 22px; width: 24px; height: 52px; border-radius: 50% 50% 46% 46% / 62% 62% 38% 38%; background: #E9FFF7; opacity: 0.85; }
+    .icpe-tube { position: absolute; top: 452px; width: 28px; height: 78px; border-radius: 4px 4px 14px 14px; background: #F4F7F5; overflow: hidden; }
+    .icpe-tube i { position: absolute; left: 0; right: 0; bottom: 0; height: 46px; background: #8E6A47; }
+  </style>
+  <div id="icpe" data-composition-id="icpe" data-width="1080" data-height="1920">
+    <div id="icpe-set"></div>
+    <div id="icpe-mach" class="mach" data-hf-group="Equipo ICPE" data-anima-procedural>
+      <div class="mach-grey ppr cut-s" style="left:60px;top:0;width:440px;height:60px;border-radius:14px 14px 0 0;background-color:#C9D1CD"></div>
+      <div class="mach-body ppr cut-l" style="left:0;top:42px;width:560px;height:548px"></div>
+      <div class="mach-dark cut-s" style="left:36px;top:80px;width:488px;height:256px">
+        <div id="icpe-lines"></div><i id="icpe-base"></i>
+      </div>
+      <div class="mach-label" style="left:40px;top:372px">ICPE</div>
+      <div class="mach-label" style="left:40px;top:414px;font-size:28px;font-weight:500;letter-spacing:0.02em">plasma</div>
+      <div id="icpe-torch" class="cut-s"><i></i><b></b></div>
+      <div class="mach-grey ppr cut-s" style="left:0;top:482px;width:560px;height:108px;border-radius:0 0 10px 10px"></div>
+      <div id="icpe-tubes"></div>
+    </div>
+  </div>
+  <script>
+    (() => {
+      const DUR = 4.5, T0 = 0;
+      const root = document.querySelector("#icpe");
+      paper.wall(root.querySelector("#icpe-set"));
+      const box = root.querySelector("#icpe-lines");
+      const rnd = paper.mulberry(23);
+      const lines = [];
+      for (let j = 0; j < 14; j++) {
+        const e = document.createElement("i");
+        e.className = "icpe-line";
+        e.style.left = (12 + j * 31 + rnd() * 10).toFixed(1) + "px";
+        e.style.height = (60 + rnd() * 140).toFixed(0) + "px";
+        e.style.backgroundColor = j % 3 === 0 ? "#22BC9F" : (j % 3 === 1 ? "#1BAE70" : "#7EF0CD");
+        e.style.transform = "scaleY(0.03)";
+        box.appendChild(e);
+        lines.push(e);
+      }
+      const tubes = root.querySelector("#icpe-tubes");
+      for (let k = 0; k < 7; k++) {
+        const t = document.createElement("div");
+        t.className = "icpe-tube cut-s";
+        t.style.left = (52 + k * 66) + "px";
+        t.innerHTML = "<i></i>";
+        tubes.appendChild(t);
+      }
+      const mach = root.querySelector("#icpe-mach");
+      const tl = gsap.timeline({ paused: true });
+      motion.drive(tl, DUR, (ts) => {
+        const tg = ts + T0;
+        mach.style.transform = "translateX(" + paper.slideX(tg, null, 3.9).toFixed(1) + "px)";
+        // two spectral lines per element, read in step with the letters below
+        lines.forEach((e, j) => {
+          const at = paper.LETTER_T(j % 7) - 0.05;
+          e.style.transform = "scaleY(" + motion.tween(tg, at, 0.5, 0.03, 1, "out").toFixed(3) + ")";
+        });
+      });
+      window.__timelines["icpe"] = tl;
+    })();
+  </script>
+</template>

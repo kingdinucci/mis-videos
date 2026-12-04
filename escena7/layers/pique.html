@@ -1,0 +1,32 @@
+<template>
+  <style>
+    #pique { position: absolute; inset: 0; pointer-events: none; }
+    #pique-shadow { position: absolute; left: 70px; top: 1168px; width: 340px; height: 34px; border-radius: 50%; background: radial-gradient(closest-side, rgba(4, 30, 24, 0.45), rgba(4, 30, 24, 0)); }
+    #pique-rig { position: absolute; left: 30px; top: 555px; width: 420px; height: 640px; transform-origin: 50% 100%; }
+    #pique-img { position: absolute; inset: 0; width: 420px; height: 640px; filter: drop-shadow(6px 8px 0 rgba(0, 0, 0, 0.22)) drop-shadow(2px 14px 14px rgba(0, 0, 0, 0.35)); }
+  </style>
+  <div id="pique" data-composition-id="pique" data-width="1080" data-height="1920">
+    <div id="pique-shadow"></div>
+    <div id="pique-rig" data-hf-group="Pique" data-anima-procedural>
+      <img id="pique-img" src="assets/pique-expert.png" crossorigin="anonymous" alt="Pique">
+    </div>
+  </div>
+  <script>
+    (() => {
+      const DUR = 12;
+      const rig = document.querySelector("#pique-rig");
+      // a calm expert: leans toward each machine as it reads, settles, one slow nod at the end
+      const KEYS = [
+        { t: 0, r: 0, x: 0 }, { t: 0.9, r: 0, x: 0 }, { t: 2.1, r: 1.6, x: 6 }, { t: 3.9, r: 1.6, x: 6 },
+        { t: 4.9, r: 0, x: 0 }, { t: 5.5, r: 0, x: 0 }, { t: 6.5, r: 1.8, x: 8 }, { t: 7.3, r: 1.8, x: 8 },
+        { t: 8.3, r: 0.3, x: 2 }, { t: 8.8, r: 0.3, x: 2 }, { t: 9.7, r: 2.2, x: 8 }, { t: 10.5, r: 1.0, x: 6 }, { t: 12, r: 1.0, x: 6 }
+      ];
+      const tl = gsap.timeline({ paused: true });
+      motion.drive(tl, DUR, (t) => {
+        const p = motion.path(t, KEYS);
+        rig.style.transform = "translateX(" + p.x.toFixed(2) + "px) rotate(" + p.r.toFixed(3) + "deg)";
+      });
+      window.__timelines["pique"] = tl;
+    })();
+  </script>
+</template>
