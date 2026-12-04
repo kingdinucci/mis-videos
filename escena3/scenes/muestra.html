@@ -214,8 +214,17 @@
     return keys[keys.length-1][1];
   }
   const ease = (p) => p < .5 ? 2*p*p : 1 - Math.pow(-2*p+2, 2)/2;
-  const L0 = 2.1, STEP = 0.22, FLY = 0.62;
-  const launch = (i) => L0 + STEP*i, land = (i) => launch(i) + FLY;
+  // 12 sampling cycles: down to 20 cm (power2.in), brief hold, up pulling the core (power2.out)
+  const C0 = 0.85, CYC = 0.31, DOWN = 0.14, HOLD = 0.03, UP = 0.14, DEPTH = 160, FLY = 0.55;
+  const dStart = (i) => C0 + CYC*i, bottom = (i) => dStart(i) + DOWN, rise = (i) => bottom(i) + HOLD;
+  const launch = (i) => rise(i) + UP, land = (i) => launch(i) + FLY;
+  function augerDepth(t){
+    if (t < C0 || t >= launch(11)) return 0;
+    const i = Math.min(11, Math.floor((t - C0)/CYC)), u = t - dStart(i);
+    if (u < DOWN){ const p = u/DOWN; return DEPTH*p*p; }
+    if (u < DOWN + HOLD) return DEPTH;
+    const p = Math.min(1, (u - DOWN - HOLD)/UP); return DEPTH*(1 - (1 - (1-p)*(1-p)));
+  }
   const T_FOLD = 5.15, T_BIRTH = 5.55;
   const countN = $("#muestra-count-n");
   const adv = $("#muestra-adv"), legs = $("#muestra-legs"), torsoG = $("#muestra-torso");
@@ -252,12 +261,12 @@
     hillFar.setAttribute("transform", `translate(${motion.tween(t,0,DUR,0,-22,"soft")} 0)`);
     hillNear.setAttribute("transform", `translate(${motion.tween(t,0,DUR,0,-38,"soft")} 0)`);
 
-    // advisor: slides in, drives the auger in three pushes, lifts it, leaves
+    // advisor: slides in, samples 12 times (down to 20 cm and back up), leaves
     const ax = kf(t, [[0,-300],[0.75,0,"out"],[4.8,0],[5.6,-640,"in"]]);
-    const d = kf(t, [[0.6,0],[0.95,55],[1.05,55],[1.4,110],[1.5,110],[1.85,160],[2.0,160],[2.4,0]]);
+    const d = augerDepth(t);
     const moving = (t < 0.75) || (t > 4.8 && t < 5.6);
     const sw = moving ? Math.sin(t*Math.PI*3.2)*6 : 0;
-    const ty = d*0.42;
+    const ty = d*0.25;
     adv.setAttribute("transform",`translate(${ax} 0)`);
     legs.setAttribute("transform",`translate(0 822) scale(1 ${(302-ty)/302}) translate(0 -822)`);
     $("#muestra-legl").setAttribute("transform",`rotate(${sw} 157 516)`);
@@ -269,21 +278,25 @@
     sleeve(slvl, [112+ax, 336+ty], HL, 26, 18, 11); sleeve(slvr, [334+ax, 340+ty], HR, 24, 17, 12);
     handl.setAttribute("transform",`translate(${HL[0]} ${HL[1]})`);
     handr.setAttribute("transform",`translate(${HR[0]} ${HR[1]}) scale(-1 1)`);
-    holeR.setAttribute("height", t < 0.6 ? 0 : Math.max(d, t >= 1.85 ? 160 : (t >= 1.4 ? 110 : (t >= 0.95 ? 55 : d))) + 10);
+    holeR.setAttribute("height", t < C0 ? 0 : (t >= bottom(0) ? DEPTH : d) + 10);
 
-    // cores: lift out of the hole, glide low, drop straight into the bag
-    let landed = 0;
+    // cores: pulled up with the auger tip, then glide low and drop straight into the bag
+    let landed = 0, taken = 0;
     cores.forEach((g,i)=>{
-      const a = launch(i), b = land(i);
-      if (t < a || t >= b + 0.05){ g.setAttribute("opacity", 0); }
-      else {
+      const r = rise(i), a = launch(i), b = land(i);
+      if (t < r || t >= b + 0.05){ g.setAttribute("opacity", 0); }
+      else if (t < a){
+        g.setAttribute("opacity", 1);
+        g.setAttribute("transform",`translate(480 ${800 + d})`);
+      } else {
         const p = Math.min(1, (t - a)/FLY);
         const tx = 750 + ((i*37)%5 - 2)*18;
         const x = 480 + (tx - 480)*ease(Math.min(1, p/0.85));
-        const y = p < 0.42 ? motion.tween(p,0,0.42,808,640,"out") : motion.tween(p,0.42,0.58,640,738,"in");
-        g.setAttribute("opacity", Math.min(1, p/0.32));
+        const y = p < 0.42 ? motion.tween(p,0,0.42,800,640,"out") : motion.tween(p,0.42,0.58,640,738,"in");
+        g.setAttribute("opacity", 1);
         g.setAttribute("transform",`translate(${x} ${y}) rotate(${(i%2?1:-1)*6*p})`);
       }
+      if (t >= a) taken++;
       if (t >= b) landed++;
     });
     $("#muestra-mound").setAttribute("transform",`translate(0 ${60 - landed*4.6})`);
@@ -296,7 +309,7 @@
       flapP.setAttribute("fill", fs < 0 ? "#A86A35" : "#C98A50");
     }
     bag.setAttribute("opacity", kf(t, [[T_BIRTH,1],[T_BIRTH+0.5,0]]));
-    countN.textContent = String(Math.max(1, landed));
+    countN.textContent = String(Math.max(1, taken));
 
     // Pique: eyes open calmly, the free hand nudges the cap, the other stays on the hip
     const lid = kf(t, [[6.1,1],[6.65,0,"soft"]]);
@@ -314,7 +327,7 @@
   // cards, Pique and footer (GSAP, slow and clean)
   tl.fromTo("#muestra-cm", { x: -30, opacity: 0 }, { x: 0, opacity: 1, duration: 0.6, ease: "power2.out", id: "muestra-cm-in" }, 1.85);
   tl.fromTo("#muestra-title", { y: -50, opacity: 0 }, { y: 0, opacity: 1, duration: 0.8, ease: "power2.out", id: "muestra-title-in" }, 1.9);
-  tl.fromTo("#muestra-count", { y: 24, opacity: 0 }, { y: 0, opacity: 1, duration: 0.5, ease: "power2.out", id: "muestra-count-in" }, 2.35);
+  tl.fromTo("#muestra-count", { y: 24, opacity: 0 }, { y: 0, opacity: 1, duration: 0.5, ease: "power2.out", id: "muestra-count-in" }, 0.9);
   tl.fromTo("#muestra-pique", { y: 24, opacity: 0 }, { y: 0, opacity: 1, duration: 0.7, ease: "power2.out", id: "muestra-pique-in" }, T_BIRTH);
   tl.fromTo("#muestra-footer", { y: 380 }, { y: 0, duration: 0.95, ease: "power2.out", id: "muestra-footer-in" }, T_BIRTH);
   window.__timelines["muestra"] = tl;
