@@ -12,33 +12,13 @@
     #cierre-pique { position: absolute; left: 706px; top: 800px; width: 250px; height: 381px; opacity: 0; }
     #cierre-pique img { width: 100%; height: 100%; display: block; }
     .cierre-logo { position: absolute; top: 1250px; width: 420px; height: 240px; opacity: 0; }
-    .cierre-logo img { position: absolute; display: block; object-fit: contain; filter: url(#cierre-sticker); }
-    #cierre-fx { position: absolute; width: 0; height: 0; }
+    .cierre-logo img { position: absolute; display: block; filter: drop-shadow(5px 9px 6px rgba(0, 0, 0, 0.45)); }
     #cierre-logo-experta { left: 80px; }
-    #cierre-logo-experta img { left: 50px; top: 18px; width: 320px; height: 204px; }
+    #cierre-logo-experta img { left: 70.8px; top: 4px; width: 278.5px; height: 232px; }
     #cierre-logo-aglab { left: 530px; }
-    #cierre-logo-aglab img { left: 34px; top: 52px; width: 352px; height: 136px; }
+    #cierre-logo-aglab img { left: 20px; top: 41.5px; width: 380px; height: 157px; }
   </style>
   <div id="cierre" data-composition-id="cierre" data-width="1080" data-height="1920">
-    <svg id="cierre-fx" aria-hidden="true"><defs>
-      <!-- papercut sticker: irregular 6 px white cut edge + paper grain + soft cast shadow -->
-      <filter id="cierre-sticker" x="-15%" y="-15%" width="130%" height="135%" color-interpolation-filters="sRGB">
-        <feComponentTransfer in="SourceAlpha" result="solid"><feFuncA type="linear" slope="3" intercept="-0.6"/></feComponentTransfer>
-        <feMorphology in="solid" operator="dilate" radius="6" result="grow"/>
-        <feTurbulence type="fractalNoise" baseFrequency="0.035" numOctaves="2" seed="7" result="noise"/>
-        <feDisplacementMap in="grow" in2="noise" scale="7" xChannelSelector="R" yChannelSelector="G" result="edge"/>
-        <feFlood flood-color="#FFFFFF"/><feComposite in2="edge" operator="in" result="white"/>
-        <feMerge result="sticker"><feMergeNode in="white"/><feMergeNode in="SourceGraphic"/></feMerge>
-        <feTurbulence type="fractalNoise" baseFrequency="0.9" numOctaves="3" seed="3" result="grain"/>
-        <feColorMatrix in="grain" type="matrix" values="0 0 0 0 0  0 0 0 0 0  0 0 0 0 0  0 0 0 -0.55 0.32" result="grainA"/>
-        <feComposite in="grainA" in2="sticker" operator="in" result="grainIn"/>
-        <feMerge result="paper"><feMergeNode in="sticker"/><feMergeNode in="grainIn"/></feMerge>
-        <feGaussianBlur in="edge" stdDeviation="6" result="sb"/>
-        <feOffset in="sb" dx="6" dy="10" result="so"/>
-        <feFlood flood-color="#000000" flood-opacity="0.5"/><feComposite in2="so" operator="in" result="shadow"/>
-        <feMerge><feMergeNode in="shadow"/><feMergeNode in="paper"/></feMerge>
-      </filter>
-    </defs></svg>
     <svg id="cierre-bg" viewBox="0 0 1080 1920" data-anima-procedural></svg>
     <div id="cierre-stage" data-anima-procedural>
       <div id="cierre-claim">
@@ -51,8 +31,8 @@
         <div class="txt"><div class="ln" data-fit>CUIDARLO TE</div><div class="ln" data-fit>HACE EXPERTO.</div></div>
       </div>
       <div id="cierre-pique" class="shadow-lg" data-hf-group="Pique"><img src="assets/pique2.png" crossorigin="anonymous" alt="Pique"></div>
-      <div id="cierre-logo-experta" class="cierre-logo" data-hf-group="Logo Experta"><img src="assets/experta-patch.png" crossorigin="anonymous" alt="Experta"></div>
-      <div id="cierre-logo-aglab" class="cierre-logo" data-hf-group="Logo AgLab"><img src="assets/aglab.png" crossorigin="anonymous" alt="AgLab"></div>
+      <div id="cierre-logo-experta" class="cierre-logo" data-hf-group="Logo Experta"><img src="assets/experta-sticker.png" crossorigin="anonymous" alt="Experta"></div>
+      <div id="cierre-logo-aglab" class="cierre-logo" data-hf-group="Logo AgLab"><img src="assets/aglab-sticker.png" crossorigin="anonymous" alt="AgLab"></div>
     </div>
     <div class="fiber"></div>
   </div>
